@@ -5,6 +5,42 @@
   "intro_en": "Original parish art and sayings. Eco-friendly: hoodies and tees made from organic cotton. All proceeds go to building the church.",
   "items": [
     {
+      "square_id": "MXG4U3OCI53VPLTTRTKYVZG4",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/L2N55MIMP7UK2IT7UED2LUQJ.jpeg",
+      "name_ru": "Футболка Higgs Boson To Love?, антрацитовая",
+      "name_en": "T-shirt Higgs Boson To Love?, Anthracite",
+      "price": 48,
+      "price_from": true,
+      "kind": "merch",
+      "link": "https://shop.russianchurchvb.org/product/unisex-garment-dyed-t-shirt-higgs-boson-to-love-anthracite/MXG4U3OCI53VPLTTRTKYVZG4",
+      "note_ru": "",
+      "note_en": "",
+      "sold_out": false,
+      "group": "",
+      "color_en": "",
+      "color_ru": "",
+      "swatch": "",
+      "cover": false
+    },
+    {
+      "square_id": "QFB4S2NXPCN6FTT5RNPP3JY3",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/MG6T65AGTUWZJNV5TPFMDOCV.jpeg",
+      "name_ru": "Футболка Higgs Boson To Love?, тёмно-бирюзовая",
+      "name_en": "T-shirt Higgs Boson To Love?, Deep Teal",
+      "price": 48,
+      "price_from": true,
+      "kind": "merch",
+      "link": "https://shop.russianchurchvb.org/product/unisex-garment-dyed-t-shirt-higgs-boson-to-love-deep-teal/QFB4S2NXPCN6FTT5RNPP3JY3",
+      "note_ru": "",
+      "note_en": "",
+      "sold_out": false,
+      "group": "",
+      "color_en": "",
+      "color_ru": "",
+      "swatch": "",
+      "cover": false
+    },
+    {
       "square_id": "WFLFIGZKRI54BS35ZSDGZEXN",
       "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/BCSHJWHFFN7R5CCLMLYZ62WN.jpeg",
       "name_ru": "Unisex garment-dyed vintage hoodie",
@@ -78,7 +114,7 @@
     },
     {
       "square_id": "TSBB56GNPJOZBGQMRBEZ7FHE",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/55WXG37E37X7O5ZXQBI7J75E.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/UP63JEGJFEE2JEUXOAQAOT6W.jpeg",
       "name_ru": "Футболка A Saint Is A Sinner, антрацитовая",
       "name_en": "T-shirt A Saint Is A Sinner, Anthracite",
       "price": 48,
@@ -96,7 +132,7 @@
     },
     {
       "square_id": "RRJ6BSMYCQWOIVGGG4SVGOIE",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/SMAJHTJGFWAPQADJHK4SAA5W.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/ASBYOFTRCRSVQXKNGOEVHEQN.jpeg",
       "name_ru": "Футболка A Saint Is A Sinner, тёмно-бирюзовая",
       "name_en": "T-shirt A Saint Is A Sinner, Deep Teal",
       "price": 48,
@@ -114,7 +150,7 @@
     },
     {
       "square_id": "VCGCSE4FMMYEMQBGA62PJNSU",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/SQK2LFRGDQOLJEKJ46OKSKFB.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/JNSHO3P4J6FZZJGGQGGENBZP.jpeg",
       "name_ru": "Футболка A Saint Is A Sinner, серо-зелёная",
       "name_en": "T-shirt A Saint Is A Sinner, Green Bay",
       "price": 48,
@@ -132,7 +168,7 @@
     },
     {
       "square_id": "BIBYJOYOXCUS46BLJXYNNMHX",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/GPPI2MDQA7HEX35D73JIRRZF.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/A25FZCA2CCHMY22QYKDUE6LK.jpeg",
       "name_ru": "Футболка A Saint Is A Sinner, кофейная",
       "name_en": "T-shirt A Saint Is A Sinner, Kaffa Coffee",
       "price": 48,
@@ -150,7 +186,7 @@
     },
     {
       "square_id": "6H3YQH47AXIROK6Q36UULKFO",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/DYYHYDMLSCBQYYXSFJOJMWCR.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/YHDVI6R5KE7Q2JMYX6UERKPZ.jpeg",
       "name_ru": "Футболка Building Here Remembered There, антрацитовая",
       "name_en": "T-shirt Building Here Remembered There, Anthracite",
       "price": 48,
@@ -168,7 +204,7 @@
     },
     {
       "square_id": "ETYANNCZ33R5P2VOZO4VCXZV",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/CGO3UQWBEZ7H52GRTJ3PEZES.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/TALAN7BCI3DCENKMM5GVP4XH.jpeg",
       "name_ru": "Футболка Building Here Remembered There, тёмно-бирюзовая",
       "name_en": "T-shirt Building Here Remembered There, Deep Teal",
       "price": 48,
@@ -186,7 +222,7 @@
     },
     {
       "square_id": "IAXOTIATWT5NZJO7ZM6QQFOW",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/FCMA7JYMKUMOPZXI2XUDQ4HY.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/FAWZFGJTJF5LIYIXG2QC5UG7.jpeg",
       "name_ru": "Футболка Building Here Remembered There, серо-зелёная",
       "name_en": "T-shirt Building Here Remembered There, Green Bay",
       "price": 48,
@@ -204,7 +240,7 @@
     },
     {
       "square_id": "FCUJ5O5ISA5TDJ4UXZ2JSHAY",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/U7MVNQXP3QSFOR4XL4ODTJWL.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/PWOC3HAHBHMHPNVNMNWTGHRD.jpeg",
       "name_ru": "Футболка Building Here Remembered There, кофейная",
       "name_en": "T-shirt Building Here Remembered There, Kaffa Coffee",
       "price": 48,
@@ -221,44 +257,8 @@
       "cover": false
     },
     {
-      "square_id": "MXG4U3OCI53VPLTTRTKYVZG4",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/GEUQ2DHRDQMUP7WW47TWFNKF.jpeg",
-      "name_ru": "Футболка Higgs Boson To Love?, антрацитовая",
-      "name_en": "T-shirt Higgs Boson To Love?, Anthracite",
-      "price": 48,
-      "price_from": true,
-      "kind": "merch",
-      "link": "https://shop.russianchurchvb.org/product/unisex-garment-dyed-t-shirt-higgs-boson-to-love-anthracite/MXG4U3OCI53VPLTTRTKYVZG4",
-      "note_ru": "",
-      "note_en": "",
-      "sold_out": false,
-      "group": "Higgs Boson To Love?",
-      "color_en": "Anthracite",
-      "color_ru": "антрацитовая",
-      "swatch": "#4b4746",
-      "cover": false
-    },
-    {
-      "square_id": "QFB4S2NXPCN6FTT5RNPP3JY3",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/2XAQL32Z57H2TA4CET36X25Y.jpeg",
-      "name_ru": "Футболка Higgs Boson To Love?, тёмно-бирюзовая",
-      "name_en": "T-shirt Higgs Boson To Love?, Deep Teal",
-      "price": 48,
-      "price_from": true,
-      "kind": "merch",
-      "link": "https://shop.russianchurchvb.org/product/unisex-garment-dyed-t-shirt-higgs-boson-to-love-deep-teal/QFB4S2NXPCN6FTT5RNPP3JY3",
-      "note_ru": "",
-      "note_en": "",
-      "sold_out": false,
-      "group": "Higgs Boson To Love?",
-      "color_en": "Deep Teal",
-      "color_ru": "тёмно-бирюзовая",
-      "swatch": "#58718a",
-      "cover": false
-    },
-    {
       "square_id": "ECUZPIQZNMOWLCLVNAWEEEXG",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/4EO2MGUEZOJFEVTHGM33G5WY.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/AZ7BCQS7CXIQHLCSWF5SWAP7.jpeg",
       "name_ru": "Футболка Higgs Boson To Love?, серо-зелёная",
       "name_en": "T-shirt Higgs Boson To Love?, Green Bay",
       "price": 48,
@@ -276,7 +276,7 @@
     },
     {
       "square_id": "Y2CN62ABNRPLMGV2ZWTEFGDZ",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/RONB35VYWVKI6RHMXCN65ADX.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/TQTCAAE2Q3WG25UZWUBOWO5L.jpeg",
       "name_ru": "Футболка Higgs Boson To Love?, кофейная",
       "name_en": "T-shirt Higgs Boson To Love?, Kaffa Coffee",
       "price": 48,
@@ -294,7 +294,7 @@
     },
     {
       "square_id": "Y3S63PDKSMEUMUS6KYFLHO4Q",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/S3A7I6PISJFQHANW7PIEPJQC.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/DJIXVPJG7IBDCBIHEWJJ2BWI.jpeg",
       "name_ru": "Футболка Sin Builds Walls We Build A Church, антрацитовая",
       "name_en": "T-shirt Sin Builds Walls We Build A Church, Anthracite",
       "price": 48,
@@ -312,7 +312,7 @@
     },
     {
       "square_id": "IQL6KSJKXYT6VIFKPQJHGXZP",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/MGMCTKM7NJ7FE5WN77GUHEUA.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/UUQ57W4LJ54PNEADJ7ZSLNGQ.jpeg",
       "name_ru": "Футболка Sin Builds Walls We Build A Church, тёмно-бирюзовая",
       "name_en": "T-shirt Sin Builds Walls We Build A Church, Deep Teal",
       "price": 48,
@@ -330,7 +330,7 @@
     },
     {
       "square_id": "GAO2UCNDPK3VRL4DKFQ2ESNB",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/KW4SBRIOE37PSF6BGLN4FCSL.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/OKNU2XAES6CTJNZJR55GC6LG.jpeg",
       "name_ru": "Футболка Sin Builds Walls We Build A Church, серо-зелёная",
       "name_en": "T-shirt Sin Builds Walls We Build A Church, Green Bay",
       "price": 48,
@@ -348,7 +348,7 @@
     },
     {
       "square_id": "LGMSZ4LX3DGTYNKXG65WK2I4",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/ECF4UCTVGSEXGSACPX3JGBYR.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/KL3WXUN3LO34ZZRBCHNW3JYA.jpeg",
       "name_ru": "Футболка Sin Builds Walls We Build A Church, кофейная",
       "name_en": "T-shirt Sin Builds Walls We Build A Church, Kaffa Coffee",
       "price": 48,
@@ -454,7 +454,7 @@
     },
     {
       "square_id": "SUEQ72ROLUQYKEOMTTCIPBZN",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/JWPJ3KFS4YBNUJ2M5W36XCKX.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/5LSQA6CUWLD2F32AR3HJBZBV.jpeg",
       "name_ru": "Худи Ангелы",
       "name_en": "All-over print hoodie Angels",
       "price": 93,
@@ -476,7 +476,7 @@
     },
     {
       "square_id": "6PQ757ILOI6LZQ7MHRAOEHU7",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/Q3FV24KYB6PMQBSR7H2DOTMK.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/LEPQKAD5YEOLQQHMPMVLTL6Z.jpeg",
       "name_ru": "Свитшот Ангелы",
       "name_en": "Unisex cotton sweatshirt Angels",
       "price": 80,
@@ -498,7 +498,7 @@
     },
     {
       "square_id": "CWBZOOTWZJMTSAKL3SRW3UVP",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/7E2TBO4X4AUIMAHZT4V2FHCJ.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/IXC4XW7WLUPKNHESQL3V3XC2.jpeg",
       "name_ru": "Мужская футболка Ангелы",
       "name_en": "All-over print men’s t-shirt Angels",
       "price": 51,
@@ -520,7 +520,7 @@
     },
     {
       "square_id": "UNLPMKG7QPLP76CNGLDRCKFR",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/56QIYUXI2DW2L5ORBC6URLW2.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/USJ223B4YFXPBV2RBLVJCA45.jpeg",
       "name_ru": "Платье-футболка Ангелы",
       "name_en": "All-over print t-shirt dress Angels",
       "price": 47,
@@ -608,7 +608,7 @@
     },
     {
       "square_id": "TPWIVU2KCVSONMKUTERC65SO",
-      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/2U6DZGNKQIKEOWOVI2HKCPOL.jpeg",
+      "image": "https://153971870.cdn6.editmysite.com/uploads/1/5/3/9/153971870/6WDPNVAAECOEIMODCFYNKOMS.jpeg",
       "name_ru": "Платье-футболка Олени и ёлки",
       "name_en": "All-over print t-shirt dress Reindeer and Trees",
       "price": 47,

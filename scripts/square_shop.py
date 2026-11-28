@@ -63,11 +63,38 @@ def rank(it):
     if re.search(r"(?i)hoodie", it["name_en"]): return 0
     return 8
 
+# Headwear: one card per hat with a colour swatch per listing (Printful names them "Dad hat, Navy").
+HAT_GROUPS = {
+    "dad hat": ("hat-dad", "Кепка Dad hat", "Dad hat", "white", "navy", ["navy", "red", "pink", "light blue", "white"]),
+    "pom-pom beanie": ("hat-pompom", "Шапка с помпоном", "Pom-Pom Beanie", "grey", "navy",
+                       ["navy", "burgundy", "pink", "grey", "gold"]),
+    "rib knit beanie 2.0": ("hat-rib", "Шапка-бини в рубчик", "Rib Knit Beanie 2.0", "light blue", "navy",
+                            ["navy", "red", "dark teal", "blue", "gold", "light blue"]),
+}
+HAT_SWATCH = {"navy": "#1f2a44", "red": "#b01c30", "pink": "#ee7fa6", "light blue": "#b2cce0", "white": "#ffffff",
+              "burgundy": "#a8283a", "grey": "#807f7f", "gold": "#f0a21d", "dark teal": "#3d5f66", "blue": "#4a77c0"}
+HAT_RU = {"navy": "тёмно-синий", "red": "красный", "pink": "розовый", "light blue": "голубой", "white": "белый",
+          "burgundy": "бордовый", "grey": "серый", "gold": "золотистый", "dark teal": "тёмно-бирюзовый", "blue": "синий"}
+
+def hat_grouping(it):
+    m = re.match(r"(?i)(dad hat|pom-pom beanie|rib knit beanie 2\.0)(?:,\s*(.+))?$", it["name_en"].strip())
+    if not m:
+        return None
+    key = m.group(1).lower()
+    g, ru, en, default, cover, order = HAT_GROUPS[key]
+    c = (m.group(2) or default).strip().lower()
+    return {"group": g, "group_title_ru": ru, "group_title_en": en, "color_en": c.title(),
+            "color_ru": HAT_RU.get(c, c), "swatch": HAT_SWATCH.get(c, "#999"),
+            "order": order.index(c) if c in order else 99, "cover": c == cover}
+
 def grouping(it):
     """T-shirt “Text”, Colour -> group/colour fields (empty for single items)."""
     kg = kids_grouping(it)
     if kg:
         return kg
+    hg = hat_grouping(it)
+    if hg:
+        return hg
     pg = print_grouping(it)
     if pg:
         return pg

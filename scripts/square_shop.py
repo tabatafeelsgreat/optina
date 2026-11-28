@@ -50,14 +50,15 @@ def kids_grouping(it):
     return {"group": "kids", "group_title_ru": "Детское", "group_title_en": "Kids",
             "color_ru": ru, "color_en": en, "swatch": "", "chip": True, "order": order, "cover": k == "hoodie"}
 
-# Site order: hoodies, tees with inscriptions, prints, kids
+# Site order: hoodies, tees with inscriptions, prints, kids, headwear
 PRINT_RANK = {"print-churches": 0, "print-angels": 1, "print-reindeer": 2}
 def rank(it):
-    """Rows: 0 embroidered hoodies, 1 inscription tees, 2-4 prints, 9 kids; anything unrecognised
+    """Rows: 0 embroidered hoodies, 1 inscription tees, 2-4 prints, 9 kids, 10 headwear; anything unrecognised
     goes after the prints, so a renamed product can never jump to the top row."""
     g = it["group"]
     if g in PRINT_RANK: return 2 + PRINT_RANK[g]
     if g == "kids": return 9
+    if re.search(r"(?i)\b(hat|beanie|cap)\b", it["name_en"]): return 10  # headwear: last row, each separate
     if g: return 1
     if re.search(r"(?i)hoodie", it["name_en"]): return 0
     return 8
@@ -76,6 +77,9 @@ def grouping(it):
     g, c = m.group(1), m.group(2)
     return {"group": g, "color_en": c, "color_ru": COLORS_RU.get(c.lower(), c.lower()),
             "swatch": SWATCH.get(c.lower(), "#999"), "cover": COVER.get(g, "") == c.lower()}
+
+HATS = [(r"dad hat", "Кепка Dad hat"), (r"pom-pom beanie", "Шапка с помпоном"),
+        (r"rib knit beanie", "Шапка-бини в рубчик"), (r"vintage cotton twill cap", "Кепка из хлопка винтаж")]
 
 KEEP = ("name_ru", "name_en", "kind", "note_ru", "note_en")
 
@@ -96,6 +100,9 @@ def names(sq):
             sq = re.sub(pat, f'"{k}"', sq, count=1, flags=re.I)
             break
     m = re.search(r'"([^"]+)"', sq)
+    for pat, ru in HATS:
+        if re.search(pat, sq, re.I):
+            return ru, sq
     if m and re.search(r"(?i)toddler|baby|kids", sq):
         return sq, sq
     if m and re.search(r"(?i)dress|hoodie|sweatshirt|all-over|men.s", sq):

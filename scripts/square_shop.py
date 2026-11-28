@@ -177,6 +177,7 @@ for p in products:
     items.append(it)
 
 for it in items:
+    it["tail"] = rank(it) == 10  # headwear: rendered after all groups, whatever the grouping order
     for k in ("name_ru", "name_en", "group_title_ru", "group_title_en"):
         if k in it:
             it[k] = noq(it[k])

@@ -53,11 +53,14 @@ def kids_grouping(it):
 # Site order: hoodies, tees with inscriptions, prints, kids
 PRINT_RANK = {"print-churches": 0, "print-angels": 1, "print-reindeer": 2}
 def rank(it):
+    """Rows: 0 embroidered hoodies, 1 inscription tees, 2-4 prints, 9 kids; anything unrecognised
+    goes after the prints, so a renamed product can never jump to the top row."""
     g = it["group"]
-    if not g: return 0
     if g in PRINT_RANK: return 2 + PRINT_RANK[g]
     if g == "kids": return 9
-    return 1
+    if g: return 1
+    if re.search(r"(?i)hoodie", it["name_en"]): return 0
+    return 8
 
 def grouping(it):
     """T-shirt “Text”, Colour -> group/colour fields (empty for single items)."""
@@ -83,11 +86,15 @@ def get(url):
 def names(sq):
     """Square name -> (ru, en). 'T-Shirt "Text"' becomes 'Футболка «Text»'."""
     sq = re.sub(r"\s+", " ", html.unescape(sq)).strip()
-    if '"' not in sq:  # names may be typed without quotes in Square: put them back for the matching below
-        for k in list(COVER) + ["Reindeer and Trees", "Churches", "Angels"]:
-            if re.search(rf"\b{re.escape(k)}\b", sq):
-                sq = re.sub(rf"\b{re.escape(k)}\b", f'"{k}"', sq, count=1)
-                break
+    # Quotes in Square names come and go (straight, curly, «», or none at all), so drop them all and
+    # put plain quotes back around the known inscription / print name. Lookarounds instead of \b,
+    # because inscriptions may end in punctuation ("Higgs Boson To Love?").
+    sq = re.sub(r"\s+", " ", re.sub(r'["\u201c\u201d\u00ab\u00bb\u201e]', "", sq)).strip()
+    for k in list(COVER) + ["Reindeer and Trees", "Churches", "Angels"]:
+        pat = rf"(?<!\w){re.escape(k)}(?!\w)"
+        if re.search(pat, sq, re.I):
+            sq = re.sub(pat, f'"{k}"', sq, count=1, flags=re.I)
+            break
     m = re.search(r'"([^"]+)"', sq)
     if m and re.search(r"(?i)toddler|baby|kids", sq):
         return sq, sq
@@ -152,6 +159,7 @@ for p in products:
         "note_ru": "", "note_en": "",
         "sold_out": bool((p.get("badges") or {}).get("out_of_stock")),
     }
+    it.update(grouping(it))  # group from the Square name, before any hand edits in Pages CMS
     prev = old.get(p["id"])
     if prev:  # keep what was edited by hand in Pages CMS
         for k in KEEP:
@@ -160,9 +168,6 @@ for p in products:
                     continue  # unchanged by hand: keep the auto name (grouping needs the quotes)
                 it[k] = prev[k]
     items.append(it)
-
-for it in items:
-    it.update(grouping(it))
 
 for it in items:
     for k in ("name_ru", "name_en", "group_title_ru", "group_title_en"):

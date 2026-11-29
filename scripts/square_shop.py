@@ -211,7 +211,9 @@ for it in items:
     for k in ("name_ru", "name_en", "group_title_ru", "group_title_en"):
         if k in it:
             it[k] = noq(it[k])
-items.sort(key=lambda it: (rank(it), it["group"], it.get("order", 0), it["name_en"].lower()))
+# Headwear rows (lali 2026-11-29): vintage caps, rib knit, pom-pom, dad hats
+HAT_ROW = {"hat-vintage": "0", "hat-rib": "1", "hat-pompom": "2", "hat-dad": "3"}
+items.sort(key=lambda it: (rank(it), HAT_ROW.get(it["group"], it["group"]), it.get("order", 0), it["name_en"].lower()))
 shop["items"] = items
 with open(PATH, "w", encoding="utf-8") as f:
     json.dump(shop, f, ensure_ascii=False, indent=2)

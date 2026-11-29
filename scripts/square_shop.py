@@ -19,8 +19,8 @@ COVER = {"A Saint Is A Sinner": "anthracite", "Building Here Remembered There": 
          "Higgs Boson To Love?": "green bay", "Sin Builds Walls We Build A Church": "kaffa coffee"}
 
 PRINTS = {"Churches": ("churches", "Церкви", "Churches", "hoodie"),
-          "Angels": ("angels", "Ангелы", "Angels", "dress"),
-          "Reindeer and Trees": ("reindeer", "Олени и ёлки", "Reindeer and Trees", "sweatshirt")}
+          "Angels": ("angels", "Ангелы", "Angels", "sweatshirt"),
+          "Reindeer and Trees": ("reindeer", "Олени и ёлки", "Reindeer and Trees", "tee")}
 TYPES = {"hoodie": ("Худи", "Hoodie"), "sweatshirt": ("Свитшот", "Sweatshirt"),
          "tee": ("Футболка", "T-shirt"), "dress": ("Платье", "Dress")}
 TYPE_ORDER = ["hoodie", "sweatshirt", "tee", "dress"]

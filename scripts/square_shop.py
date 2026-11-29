@@ -49,7 +49,7 @@ def kids_grouping(it):
     k = "toddler" if "toddler" in n else "baby" if "baby" in n else "hoodie" if "hoodie" in n else "sweatshirt"
     ru, en, order = KIDS[k]
     return {"group": "kids", "group_title_ru": "Детское", "group_title_en": "Kids",
-            "color_ru": ru, "color_en": en, "swatch": "", "chip": True, "order": order, "cover": k == "baby"}
+            "color_ru": ru, "color_en": en, "swatch": "", "chip": True, "order": order, "cover": k == "hoodie"}
 
 # Site order: hoodies, tees with inscriptions, prints, kids, headwear
 PRINT_RANK = {"print-churches": 0, "print-angels": 1, "print-reindeer": 2}

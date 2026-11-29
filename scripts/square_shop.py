@@ -69,7 +69,9 @@ HAT_GROUPS = {
     "pom-pom beanie": ("hat-pompom", "Шапка с помпоном", "Pom-Pom Beanie", "grey", "navy",
                        ["navy", "burgundy", "pink", "grey", "gold"]),
     "rib knit beanie 2.0": ("hat-rib", "Шапка-бини в рубчик", "Rib Knit Beanie 2.0", "light blue", "navy",
-                            ["navy", "red", "dark teal", "blue", "gold", "light blue"]),
+                            ["red", "dark teal", "blue", "gold", "navy", "light blue"]),
+    "vintage cotton twill cap": ("hat-vintage", "Кепка из хлопка винтаж", "Vintage Cotton Twill Cap", "red", "red",
+                                 ["red", "navy", "burgundy", "grey"]),
 }
 HAT_SWATCH = {"navy": "#1f2a44", "red": "#b01c30", "pink": "#ee7fa6", "light blue": "#b2cce0", "white": "#ffffff",
               "burgundy": "#a8283a", "grey": "#807f7f", "gold": "#f0a21d", "dark teal": "#3d5f66", "blue": "#4a77c0"}
@@ -77,7 +79,7 @@ HAT_RU = {"navy": "тёмно-синий", "red": "красный", "pink": "р�
           "burgundy": "бордовый", "grey": "серый", "gold": "золотистый", "dark teal": "тёмно-бирюзовый", "blue": "синий"}
 
 def hat_grouping(it):
-    m = re.match(r"(?i)(dad hat|pom-pom beanie|rib knit beanie 2\.0)(?:,\s*(.+))?$", it["name_en"].strip())
+    m = re.match(r"(?i)(dad hat|pom-pom beanie|rib knit beanie 2\.0|vintage cotton twill cap)(?: army)?(?:,\s*(.+))?$", it["name_en"].strip())
     if not m:
         return None
     key = m.group(1).lower()

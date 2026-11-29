@@ -214,16 +214,8 @@ lang: en
       {% if shop.intro_en != "" %}<p>{{ shop.intro_en }}</p>{% endif %}
     </div>
     <div class="shop">
-{%- assign groups = shop.items | group_by: "group" %}{%- for g in groups %}{%- if g.name == "" or g.name == nil %}{%- for it in g.items %}{%- unless it.tail %}{% include shop-single-en.html %}{%- endunless %}{%- endfor %}{%- else %}{%- assign cv = g.items | where: "cover", true | first %}{%- unless cv %}{%- assign cv = g.items | first %}{%- endunless %}
-      <article class="item group">
-        <img src="{{ cv.image }}" alt="{% if cv.chip %}{{ cv.group_title_en }}{% else %}T-shirt {{ g.name }}{% endif %}" loading="lazy" data-g="img">
-        <h3>{% if cv.chip %}{{ cv.group_title_en }}{% else %}T-shirt {{ g.name }}{% endif %}</h3>
-        <div class="sw" role="group" aria-label="{% if cv.chip %}Item{% else %}Colour{% endif %}">{%- for v in g.items %}<button type="button" class="sw-dot{% if v.chip %} chip{% endif %}{% if v.square_id == cv.square_id %} on{% endif %}" style="--c:{{ v.swatch }}" title="{{ v.color_en }}" aria-label="{{ v.color_en }}" aria-pressed="{% if v.square_id == cv.square_id %}true{% else %}false{% endif %}" data-img="{{ v.image }}" data-link="{{ v.link }}" data-price="{% if v.price_from %}from {% endif %}${{ v.price }}" data-name="{{ v.color_en }}">{% if v.chip %}{{ v.color_en }}{% endif %}</button>{%- endfor %}</div>
-        <small class="muted" data-g="name">{{ cv.color_en }}</small>
-        <div class="item-buy"><b data-g="price">{% if cv.price_from %}from {% endif %}${{ cv.price }}</b><a class="btn" href="{{ cv.link }}" target="_blank" rel="noopener" data-g="link">Buy</a></div>
-      </article>
-{%- endif %}{%- endfor %}
-{%- for it in shop.items %}{%- if it.tail %}{% include shop-single-en.html %}{%- endif %}{%- endfor %}
+{%- assign groups = shop.items | group_by: "group" %}{%- for g in groups %}{%- if g.name == "" or g.name == nil %}{%- for it in g.items %}{%- unless it.tail %}{% include shop-single-en.html %}{%- endunless %}{%- endfor %}{%- elsif g.items.first.tail != true %}{% include shop-group-en.html %}{%- endif %}{%- endfor %}
+{%- for g in groups %}{%- if g.name == "" or g.name == nil %}{%- for it in g.items %}{%- if it.tail %}{% include shop-single-en.html %}{%- endif %}{%- endfor %}{%- elsif g.items.first.tail %}{% include shop-group-en.html %}{%- endif %}{%- endfor %}
     </div>
     <p class="shop-foot muted">Secure card payment. Pick up your order at church after a service or have it mailed to you.{% if shop.store_url and shop.store_url != "" %} <a href="{{ shop.store_url }}" target="_blank" rel="noopener">See the whole shop →</a>{% endif %}</p>
   </div>

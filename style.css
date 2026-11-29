@@ -329,6 +329,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:1rem}
 .item-buy{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:auto;padding-top:.5rem}
 .item-buy b{font-family:var(--display);font-weight:400;font-size:1.35rem;font-variant-numeric:tabular-nums}
 .item-buy .btn{padding:.6rem .95rem}
+.item-pic{position:relative}
+.item-flag{position:absolute;top:.6rem;left:.6rem;right:.6rem;width:max-content;max-width:calc(100% - 1.2rem);background:var(--red);color:var(--paper);font-size:.85rem;font-weight:500;line-height:1.3;padding:.3rem .7rem;border-radius:1rem}
 .item.out img{filter:grayscale(1);opacity:.6}
 .item .sw{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.1rem}
 .sw-dot{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--c);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}

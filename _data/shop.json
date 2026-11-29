@@ -680,7 +680,7 @@
       "swatch": "",
       "chip": true,
       "order": 0,
-      "cover": true,
+      "cover": false,
       "tail": false
     },
     {
@@ -749,7 +749,7 @@
       "swatch": "",
       "chip": true,
       "order": 3,
-      "cover": false,
+      "cover": true,
       "tail": false
     },
     {

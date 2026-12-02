@@ -59,7 +59,7 @@ def rank(it):
     g = it["group"]
     if g in PRINT_RANK: return 2 + PRINT_RANK[g]
     if g == "kids": return 9
-    if re.search(r"(?i)\b(hat|beanie|cap)\b", it["name_en"]): return 10  # headwear: last row, each separate
+    if g.startswith("hat-") or re.search(r"(?i)\b(hat|beanie|cap)\b", it["name_en"]): return 10  # headwear: last row, each separate
     if g: return 1
     if re.search(r"(?i)hoodie", it["name_en"]): return 0
     return 8
@@ -90,8 +90,67 @@ def hat_grouping(it):
             "color_ru": HAT_RU.get(c, c), "swatch": HAT_SWATCH.get(c, "#999"),
             "order": order.index(c) if c in order else 99, "cover": c == cover}
 
+# ---- Optina by the Sea names (lali 2026-12-02). Square names are English; these build the Russian ones
+# and the site groups. Older Square names still fall through to the rules below.
+LINE_HOODIE = {"incense": "Ладан", "atlantic morning": "Атлантика", "matins": "Утреня", "optina mist": "Оптинский туман"}
+LINE_TEES = {"The Way": "Путь", "Remember Me": "Помяни мя", "The God Particle": "Частица", "Walls": "Стены"}
+LINE_TEE_COVER = {"The Way": "anthracite", "Remember Me": "deep teal", "The God Particle": "green bay", "Walls": "kaffa coffee"}
+LINE_PRINTS = {"City on a Hill": ("churches", "Град на горе", "hoodie"),
+               "Guardians": ("angels", "Хранители", "hoodie"),
+               "Nativity in the New World": ("reindeer", "Рождество въ Новомъ Свѣтѣ", "hoodie")}
+LINE_PRINT_TYPES = {"hoodie": "hoodie", "sweatshirt": "sweatshirt", "t-shirt": "tee", "dress": "dress"}
+LINE_KIDS = {"bodysuit": "baby", "toddler tee": "toddler", "sweatshirt": "sweatshirt", "hoodie": "hoodie"}
+LINE_HATS = {"pascha cap": ("vintage cotton twill cap", "Кепка Пасха", "Pascha Cap"),
+             "lampada beanie": ("rib knit beanie 2.0", "Шапка Лампада", "Lampada Beanie"),
+             "lighthouse pom-pom beanie": ("pom-pom beanie", "Шапка с помпоном Маяк", "Lighthouse Pom-Pom Beanie"),
+             "abba dad hat": ("dad hat", "Кепка Авва", "Abba Dad Hat")}
+
+def line_item(en):
+    """New-style Square name -> dict with name_ru and grouping fields, or None."""
+    en = re.sub(r"\s+", " ", en).strip()
+    m = re.match(r"(?i)quiet light hoodie,\s*(.+)$", en)
+    if m:
+        c = m.group(1).strip()
+        return {"name_ru": f"Худи Свете тихий, {LINE_HOODIE.get(c.lower(), c)}",
+                "group": "", "color_en": "", "color_ru": "", "swatch": "", "cover": False}
+    m = re.match(r"(.+?) T-shirt,\s*(.+)$", en)
+    if m and m.group(1) in LINE_TEES:
+        g, c = m.group(1), m.group(2).strip()
+        cru = COLORS_RU.get(c.lower(), c.lower())
+        return {"name_ru": f"Футболка {LINE_TEES[g]}, {cru}", "group": g,
+                "group_title_ru": f"Футболка {LINE_TEES[g]}", "group_title_en": f"{g} T-shirt",
+                "color_en": c, "color_ru": cru, "swatch": SWATCH.get(c.lower(), "#999"),
+                "cover": LINE_TEE_COVER[g] == c.lower()}
+    m = re.match(r"(.+?) (Hoodie|Sweatshirt|T-shirt|Dress)$", en, re.I)
+    if m and m.group(1) in LINE_PRINTS:
+        key, ru, cover = LINE_PRINTS[m.group(1)]
+        t = LINE_PRINT_TYPES[m.group(2).lower()]
+        return {"name_ru": f"{TYPES[t][0]} {ru}", "group": "print-" + key, "group_title_ru": ru,
+                "group_title_en": m.group(1), "color_ru": TYPES[t][0], "color_en": TYPES[t][1], "swatch": "",
+                "chip": True, "order": TYPE_ORDER.index(t), "cover": t == cover}
+    m = re.match(r"(?i)little flock (bodysuit|toddler tee|sweatshirt|hoodie)$", en)
+    if m:
+        k = LINE_KIDS[m.group(1).lower()]
+        ru, cen, order = KIDS[k]
+        return {"name_ru": f"Малое стадо, {ru.lower()}", "group": "kids", "group_title_ru": "Малое стадо",
+                "group_title_en": "Little Flock", "color_ru": ru, "color_en": cen, "swatch": "", "chip": True,
+                "order": order, "cover": k == "hoodie"}
+    m = re.match(r"(?i)(pascha cap|lampada beanie|lighthouse pom-pom beanie|abba dad hat)(?:,\s*(.+))?$", en)
+    if m:
+        old_key, ru, title_en = LINE_HATS[m.group(1).lower()]
+        g, _, _, default, cover, order = HAT_GROUPS[old_key]
+        c = (m.group(2) or default).strip().lower()
+        return {"name_ru": ru, "group": g, "group_title_ru": ru, "group_title_en": title_en,
+                "color_en": c.title(), "color_ru": HAT_RU.get(c, c), "swatch": HAT_SWATCH.get(c, "#999"),
+                "order": order.index(c) if c in order else 99, "cover": c == cover}
+    return None
+
 def grouping(it):
     """T-shirt “Text”, Colour -> group/colour fields (empty for single items)."""
+    li = line_item(it["name_en"])
+    if li:
+        li = dict(li); li.pop("name_ru")
+        return li
     kg = kids_grouping(it)
     if kg:
         return kg
@@ -120,6 +179,9 @@ def get(url):
 def names(sq):
     """Square name -> (ru, en). 'T-Shirt "Text"' becomes 'Футболка «Text»'."""
     sq = re.sub(r"\s+", " ", html.unescape(sq)).strip()
+    li = line_item(sq)
+    if li:
+        return li["name_ru"], sq
     # Quotes in Square names come and go (straight, curly, «», or none at all), so drop them all and
     # put plain quotes back around the known inscription / print name. Lookarounds instead of \b,
     # because inscriptions may end in punctuation ("Higgs Boson To Love?").
@@ -197,7 +259,11 @@ for p in products:
         "sold_out": bool((p.get("badges") or {}).get("out_of_stock")),
     }
     it.update(grouping(it))  # group from the Square name, before any hand edits in Pages CMS
+    it["square_name"] = en
     prev = old.get(p["id"])
+    if prev and prev.get("square_name", "") != en and (prev.get("square_name") or line_item(en)):
+        # renamed in Square: the new Square name wins over older (hand or auto) names
+        prev = {k: v for k, v in prev.items() if k not in ("name_ru", "name_en")}
     if prev:  # keep what was edited by hand in Pages CMS
         for k in KEEP:
             if prev.get(k):

@@ -112,7 +112,8 @@ def line_item(en):
     if m:
         c = m.group(1).strip()
         return {"name_ru": f"Худи Свете тихий, {LINE_HOODIE.get(c.lower(), c)}",
-                "group": "", "color_en": "", "color_ru": "", "swatch": "", "cover": False}
+                "group": "", "color_en": "", "color_ru": "", "swatch": "", "cover": False,
+                "order": list(LINE_HOODIE).index(c.lower()) if c.lower() in LINE_HOODIE else 99}
     m = re.match(r"(.+?) T-shirt,\s*(.+)$", en)
     if m and m.group(1) in LINE_TEES:
         g, c = m.group(1), m.group(2).strip()
@@ -279,6 +280,8 @@ for it in items:
             it[k] = noq(it[k])
 # Headwear rows (lali 2026-11-29): vintage caps, rib knit, pom-pom, dad hats
 HAT_ROW = {"hat-vintage": "0", "hat-rib": "1", "hat-pompom": "2", "hat-dad": "3"}
+# Tee rows keep the old order: Saint (The Way), Building (Remember Me), Higgs (The God Particle), Walls
+HAT_ROW.update({g: "!" + str(n) for n, g in enumerate(LINE_TEES)})
 items.sort(key=lambda it: (rank(it), HAT_ROW.get(it["group"], it["group"]), it.get("order", 0), it["name_en"].lower()))
 shop["items"] = items
 with open(PATH, "w", encoding="utf-8") as f:

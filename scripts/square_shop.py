@@ -100,43 +100,45 @@ LINE_PRINTS = {"City on a Hill": ("churches", "Град на горе", "hoodie"
                "Nativity in the New World": ("reindeer", "Рождество въ Новомъ Свѣтѣ", "hoodie")}
 LINE_PRINT_TYPES = {"hoodie": "hoodie", "sweatshirt": "sweatshirt", "t-shirt": "tee", "dress": "dress"}
 LINE_KIDS = {"bodysuit": "baby", "toddler tee": "toddler", "sweatshirt": "sweatshirt", "hoodie": "hoodie"}
-LINE_HATS = {"pascha cap": ("vintage cotton twill cap", "Кепка Пасха", "Pascha Cap"),
-             "lampada beanie": ("rib knit beanie 2.0", "Шапка Лампада", "Lampada Beanie"),
-             "lighthouse pom-pom beanie": ("pom-pom beanie", "Шапка с помпоном Маяк", "Lighthouse Pom-Pom Beanie"),
-             "abba dad hat": ("dad hat", "Кепка Авва", "Abba Dad Hat")}
+# lali 2026-12-02 (later): names in quotes; Vintage cap = Abba, Dad hat = Heavenly Host
+LINE_HATS = {"abba cap": ("vintage cotton twill cap", "Кепка «Авва»", "“Abba” Cap"),
+             "lampada beanie": ("rib knit beanie 2.0", "Шапка «Лампада»", "“Lampada” Beanie"),
+             "lighthouse pom-pom beanie": ("pom-pom beanie", "Шапка с помпоном «Маяк»", "“Lighthouse” Pom-Pom Beanie"),
+             "heavenly host dad hat": ("dad hat", "Кепка «Небесное воинство»", "“Heavenly Host” Dad Hat")}
+QUOTES = r'["\u201c\u201d\u00ab\u00bb\u201e]'
 
 def line_item(en):
     """New-style Square name -> dict with name_ru and grouping fields, or None."""
-    en = re.sub(r"\s+", " ", en).strip()
+    en = re.sub(r"\s+", " ", re.sub(QUOTES, "", en)).strip()
     m = re.match(r"(?i)quiet light hoodie,\s*(.+)$", en)
     if m:
         c = m.group(1).strip()
-        return {"name_ru": f"Худи Свете тихий, {LINE_HOODIE.get(c.lower(), c)}",
+        return {"name_ru": f"Худи «Свете тихий», «{LINE_HOODIE.get(c.lower(), c)}»",
                 "group": "", "color_en": "", "color_ru": "", "swatch": "", "cover": False,
                 "order": list(LINE_HOODIE).index(c.lower()) if c.lower() in LINE_HOODIE else 99}
     m = re.match(r"(.+?) T-shirt,\s*(.+)$", en)
     if m and m.group(1) in LINE_TEES:
         g, c = m.group(1), m.group(2).strip()
         cru = COLORS_RU.get(c.lower(), c.lower())
-        return {"name_ru": f"Футболка {LINE_TEES[g]}, {cru}", "group": g,
-                "group_title_ru": f"Футболка {LINE_TEES[g]}", "group_title_en": f"{g} T-shirt",
+        return {"name_ru": f"Футболка «{LINE_TEES[g]}», {cru}", "group": g,
+                "group_title_ru": f"Футболка «{LINE_TEES[g]}»", "group_title_en": f"“{g}” T-shirt",
                 "color_en": c, "color_ru": cru, "swatch": SWATCH.get(c.lower(), "#999"),
                 "cover": LINE_TEE_COVER[g] == c.lower()}
     m = re.match(r"(.+?) (Hoodie|Sweatshirt|T-shirt|Dress)$", en, re.I)
     if m and m.group(1) in LINE_PRINTS:
         key, ru, cover = LINE_PRINTS[m.group(1)]
         t = LINE_PRINT_TYPES[m.group(2).lower()]
-        return {"name_ru": f"{TYPES[t][0]} {ru}", "group": "print-" + key, "group_title_ru": ru,
-                "group_title_en": m.group(1), "color_ru": TYPES[t][0], "color_en": TYPES[t][1], "swatch": "",
+        return {"name_ru": f"{TYPES[t][0]} «{ru}»", "group": "print-" + key, "group_title_ru": f"«{ru}»",
+                "group_title_en": f"“{m.group(1)}”", "color_ru": TYPES[t][0], "color_en": TYPES[t][1], "swatch": "",
                 "chip": True, "order": TYPE_ORDER.index(t), "cover": t == cover}
     m = re.match(r"(?i)little flock (bodysuit|toddler tee|sweatshirt|hoodie)$", en)
     if m:
         k = LINE_KIDS[m.group(1).lower()]
         ru, cen, order = KIDS[k]
-        return {"name_ru": f"Малое стадо, {ru.lower()}", "group": "kids", "group_title_ru": "Малое стадо",
-                "group_title_en": "Little Flock", "color_ru": ru, "color_en": cen, "swatch": "", "chip": True,
+        return {"name_ru": f"«Малое стадо», {ru.lower()}", "group": "kids", "group_title_ru": "«Малое стадо»",
+                "group_title_en": "“Little Flock”", "color_ru": ru, "color_en": cen, "swatch": "", "chip": True,
                 "order": order, "cover": k == "hoodie"}
-    m = re.match(r"(?i)(pascha cap|lampada beanie|lighthouse pom-pom beanie|abba dad hat)(?:,\s*(.+))?$", en)
+    m = re.match(r"(?i)(abba cap|lampada beanie|lighthouse pom-pom beanie|heavenly host dad hat)(?:,\s*(.+))?$", en)
     if m:
         old_key, ru, title_en = LINE_HATS[m.group(1).lower()]
         g, _, _, default, cover, order = HAT_GROUPS[old_key]
@@ -275,6 +277,8 @@ for p in products:
 
 for it in items:
     it["tail"] = rank(it) == 10  # headwear: rendered after all groups, whatever the grouping order
+    if line_item(it["name_en"]):
+        continue  # new line names keep their quotes (lali 2026-12-02)
     for k in ("name_ru", "name_en", "group_title_ru", "group_title_en"):
         if k in it:
             it[k] = noq(it[k])

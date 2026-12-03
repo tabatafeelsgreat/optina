@@ -371,3 +371,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:1rem}
   .top .btn{padding:.4rem .5rem;font-size:.8rem}
   .menu-btn{padding:.4rem .5rem;font-size:.85rem}
 }
+#shop .item img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:4vmin;background:rgba(20,16,12,.82);cursor:zoom-out;opacity:0;transition:opacity .18s}
+.zoom.on{opacity:1}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:scale(.96);transition:transform .18s}
+.zoom.on img{transform:none}

@@ -158,7 +158,7 @@ lang: en
     <div class="head">
       <p class="rubric">New church</p>
       <h2>Building our church and spiritual and educational center</h2>
-      <p>In 2021 the parish received a gift of land in Chesapeake, 3617 S. Battlefield Blvd. It will hold our church and spiritual and educational center: a place for services, a fellowship hall, a Sunday school, a library and rooms for talks.</p>
+      <p>In 2021 the parish received a gift of land in Chesapeake, 3617 S. Battlefield Blvd. It will hold our church and spiritual and educational center: a place for services and sacraments, a kitchen, and halls for meals, lectures, performances, talks, Sunday school classes for adults and children, a library and museum exhibits.</p>
     </div>
     <div class="history">
       <div class="goal" id="fund" data-raised="{{ site.data.fund.raised }}" data-goal="{{ site.data.fund.goal }}" aria-label="Building fund">
@@ -173,7 +173,7 @@ lang: en
           <li><span class="y">2021</span><span>On April 24 the parish was given its land as a donation.</span></li>
           <li><span class="y">2022</span><span>On August 17 the design of the church and spiritual and educational center and the site plan were approved.</span></li>
           <li><span class="y">2023</span><span>We widened the entrance to the property, and in summer the whole parish built a garage on weekends.</span></li>
-          <li><span class="y">Next</span><span>The church and spiritual and educational center: a place for services and sacraments, a fellowship hall, kitchen, lecture rooms, Sunday school, library and a small museum corner.</span></li>
+          <li><span class="y">Next</span><span>The church and spiritual and educational center: a place for services and sacraments, a kitchen, and halls for meals, lectures, performances, talks, Sunday school classes for adults and children, a library and museum exhibits.</span></li>
         </ol>
       </div>
     </div>
@@ -275,7 +275,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
       <div class="bio">
         <div class="clergy-col">
           <div class="people hierarchy">
-            <div class="person"><span class="role">First Hierarch of ROCOR</span><h3>Metropolitan Nicholas</h3><span class="role">of Eastern America and New York</span><span class="person-links"><a href="https://www.synod.com/synod/engrocor/enbio_metropolitannicholas.html" target="_blank" rel="noopener">Biography on the Synod website</a><a href="https://en.wikipedia.org/wiki/Nicholas_Olhovsky" target="_blank" rel="noopener">Wikipedia</a></span></div>
+            <div class="person"><h3>Nicholas (Olkhovskiy)</h3><span class="role">Metropolitan of Eastern America and New York,<br>First Hierarch of the Russian Orthodox Church Outside of Russia</span><span class="person-links"><a href="https://www.synod.com/synod/engrocor/enbio_metropolitannicholas.html" target="_blank" rel="noopener">Biography on the Synod website</a><a href="https://en.wikipedia.org/wiki/Nicholas_Olhovsky" target="_blank" rel="noopener">Wikipedia</a></span></div>
           </div>
           <div class="priest">
             <h3>Priest Sergiy Kosov</h3>
@@ -423,12 +423,14 @@ document.querySelectorAll('.item.group').forEach(function(card){
     </div>
     <div class="contacts">
       <div class="kv">
-        <div><span>Church</span><b>7220 Granby St., Saint Theodore's Chapel Building, Norfolk, VA 23505</b></div>
+        <p class="kv-note">While our church is being built, services are held in the church of Saint Theodore, which we rent from a Greek Orthodox parish, at:</p>
+        <div><b>7220 Granby St., Saint Theodore's Chapel Building, Norfolk, VA 23505</b></div>
         <div><span>Mailing address</span><b>PO BOX 64476, Virginia Beach, VA 23467</b></div>
         <div><a class="btn ghost" href="https://maps.google.com/?q=7220+Granby+St,+Norfolk,+VA+23505" target="_blank" rel="noopener">Open in Maps</a></div>
       </div>
       <div class="kv">
         <div><span>Parish</span><b>{{ site.data.contacts.phone }}<button class="copy" data-copy="{{ site.data.contacts.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | prepend: "+1" }}">copy</button></b><b><span class="em" data-e="{{ site.data.contacts.email | split: "" | reverse | join: "" }}">{{ site.data.contacts.email | replace: "@", " [at] " }}</span><button class="copy" data-copy="" data-e="{{ site.data.contacts.email | split: "" | reverse | join: "" }}">copy</button></b></div>
+        <p class="kv-note">Have a question about anything at all? Feel free to reach out to our rector, Father Sergiy.</p>
         <div><span>Rector, Priest Sergiy Kosov</span><b>{{ site.data.contacts.priest_phone }}<button class="copy" data-copy="{{ site.data.contacts.priest_phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | prepend: "+1" }}">copy</button></b><b><span class="em" data-e="{{ site.data.contacts.priest_email | split: "" | reverse | join: "" }}">{{ site.data.contacts.priest_email | replace: "@", " [at] " }}</span><button class="copy" data-copy="" data-e="{{ site.data.contacts.priest_email | split: "" | reverse | join: "" }}">copy</button></b></div>
         <div><span>Follow us</span><b><a href="https://www.facebook.com/StJosephOfOptinaROCOR/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/st.josephofoptina/" target="_blank" rel="noopener">Instagram</a></b></div>
       </div>

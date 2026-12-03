@@ -128,6 +128,7 @@ textarea{min-height:7.5rem;resize:vertical}
 .kv div{display:grid;gap:.15rem}
 .kv span{font-size:.85rem;color:var(--muted)}
 .kv b{font-weight:500;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.kv .kv-note{margin:0;font-size:1rem;line-height:1.5}
 .copy{margin-left:.4rem;font:500 .78rem var(--body);background:none;border:1px solid var(--line);color:var(--muted);padding:.15rem .45rem;border-radius:2px;cursor:pointer}
 
 /* donate */

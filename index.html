@@ -158,7 +158,7 @@ lang: ru
     <div class="head">
       <p class="rubric">Строительство</p>
       <h2>Строим церковь и духовно-просветительский центр</h2>
-      <p>В 2021 году приходу был пожертвован земельный участок в Чесапике, 3617 S. Battlefield Blvd. Там будут церковь и духовно-просветительский центр: место для богослужений, трапезная, воскресная школа, библиотека и залы для бесед.</p>
+      <p>В 2021 году приходу был пожертвован земельный участок в Чесапике, 3617 S. Battlefield Blvd. Там будут церковь и духовно-просветительский центр: место для богослужений и Таинств, трапезная, кухня, залы для лекций, выступлений и бесед, воскресная школа для детей и взрослых, библиотека и музейный уголок.</p>
     </div>
     <div class="history">
       <div class="goal" id="fund" data-raised="{{ site.data.fund.raised }}" data-goal="{{ site.data.fund.goal }}" aria-label="Сбор на строительство церкви и духовно-просветительского центра">
@@ -173,7 +173,7 @@ lang: ru
           <li><span class="y">2021</span><span>24 апреля приходу пожертвовали земельный участок.</span></li>
           <li><span class="y">2022</span><span>17 августа утверждён проект церкви и духовно-просветительского центра и план застройки.</span></li>
           <li><span class="y">2023</span><span>Расширили въезд на участок, летом всем приходом строили гараж по выходным.</span></li>
-          <li><span class="y">Дальше</span><span>Церковь и духовно-просветительский центр: место для богослужений и Таинств, трапезная, кухня, залы для лекций, воскресная школа, библиотека, музейный уголок.</span></li>
+          <li><span class="y">Дальше</span><span>Церковь и духовно-просветительский центр: место для богослужений и Таинств, трапезная, кухня, залы для лекций, выступлений и бесед, воскресная школа для детей и взрослых, библиотека, музейный уголок.</span></li>
         </ol>
       </div>
     </div>
@@ -275,7 +275,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
       <div class="bio">
         <div class="clergy-col">
           <div class="people hierarchy">
-            <div class="person"><span class="role">Первоиерарх РПЦЗ</span><h3>Митрополит Николай</h3><span class="role">Восточно-Американский и Нью-Йоркский</span><span class="person-links"><a href="https://www.synod.com/synod/rocor/bio_metropolitannicholas.html" target="_blank" rel="noopener">Биография на сайте Синода</a><a href="https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_(%D0%9E%D0%BB%D1%8C%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)" target="_blank" rel="noopener">Википедия</a></span></div>
+            <div class="person"><h3>Николай (Ольховский)</h3><span class="role">Митрополит Восточно-Американский и Нью-Йоркский, Первоиерарх Русской Православной Церкви Заграницей</span><span class="person-links"><a href="https://www.synod.com/synod/rocor/bio_metropolitannicholas.html" target="_blank" rel="noopener">Биография на сайте Синода</a><a href="https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_(%D0%9E%D0%BB%D1%8C%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)" target="_blank" rel="noopener">Википедия</a></span></div>
           </div>
           <div class="priest">
             <h3>Иерей Сергий Косов</h3>
@@ -421,6 +421,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
     <div class="head">
       <p class="rubric">Контакты</p>
       <h2>Как нас найти</h2>
+      <p>Пока строится наша церковь, богослужения проходят в храме (часовне) святого Феодора, который мы арендуем у греческого православного прихода, по адресу 7220 Granby St., Norfolk, VA 23505. Приходите, мы всегда рады гостям!</p>
     </div>
     <div class="contacts">
       <div class="kv">
@@ -430,6 +431,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
       </div>
       <div class="kv">
         <div><span>Приход</span><b>{{ site.data.contacts.phone }}<button class="copy" data-copy="{{ site.data.contacts.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | prepend: "+1" }}">копировать</button></b><b><span class="em" data-e="{{ site.data.contacts.email | split: "" | reverse | join: "" }}">{{ site.data.contacts.email | replace: "@", " [at] " }}</span><button class="copy" data-copy="" data-e="{{ site.data.contacts.email | split: "" | reverse | join: "" }}">копировать</button></b></div>
+        <p class="kv-note">По любым вопросам смело обращайтесь к настоятелю, отцу Сергию: он с радостью ответит и поможет.</p>
         <div><span>Настоятель, иерей Сергий Косов</span><b>{{ site.data.contacts.priest_phone }}<button class="copy" data-copy="{{ site.data.contacts.priest_phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | prepend: "+1" }}">копировать</button></b><b><span class="em" data-e="{{ site.data.contacts.priest_email | split: "" | reverse | join: "" }}">{{ site.data.contacts.priest_email | replace: "@", " [at] " }}</span><button class="copy" data-copy="" data-e="{{ site.data.contacts.priest_email | split: "" | reverse | join: "" }}">копировать</button></b></div>
         <div><span>Мы в соцсетях</span><b><a href="https://www.facebook.com/StJosephOfOptinaROCOR/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/st.josephofoptina/" target="_blank" rel="noopener">Instagram</a></b></div>
       </div>

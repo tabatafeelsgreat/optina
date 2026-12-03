@@ -350,3 +350,5 @@ footer .links{display:flex;flex-wrap:wrap;gap:1rem}
 .zoom.on{opacity:1}
 .zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:scale(.96);transition:transform .18s}
 .zoom.on img{transform:none}
+.hierarchy .person h3{font-size:1.5rem}
+.hierarchy .person .role{font-size:inherit}

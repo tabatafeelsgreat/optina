@@ -227,7 +227,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:1rem}
 .patron h3{font-size:1.5rem}
 @media (max-width:520px){.patron{grid-template-columns:1fr}.patron>*,.patron .patron-imgs{grid-column:1;grid-row:auto}.patron-imgs{flex-direction:row;width:100%}.patron-imgs figure{flex:1}}
 .about-intro>p{margin:0 0 1em}
-.about-intro>h3{font-family:var(--display);font-weight:400;font-size:1.25rem;margin:1.4em 0 .35em}.about-intro>h3:first-child{margin-top:0}
+.about-intro>h3{font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,2.6vw,1.6rem);color:var(--red);margin:1.4em 0 .35em}.about-intro>h3:first-child{margin-top:0}
 .alert{background:var(--red);color:var(--bg);font-size:.95rem;padding:.6rem 0;text-align:center}
 .alert a{color:inherit;text-decoration:underline}
 .news{grid-template-columns:repeat(3,minmax(0,1fr))}

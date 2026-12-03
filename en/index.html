@@ -13,7 +13,7 @@ lang: en
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=Cormorant+Garamond:wght@500&family=Golos+Text:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../style.css?v=1203">
+<link rel="stylesheet" href="../style.css?v=1204">
 </head>
 <body>
 {%- assign notice = site.data.notice[page.lang] | strip -%}
@@ -235,6 +235,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
   });
 });
 </script>{% endif %}
+{% if shop.show %}<script src="../shop-zoom.js?v=1203" defer></script>{% endif %}
 
 
 <section id="parish" class="band">

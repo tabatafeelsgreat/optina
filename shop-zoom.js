@@ -1,12 +1,11 @@
-/* Лавка: клик по фото товара увеличивает его; клик, прокрутка или Esc закрывают. */
+/* Лавка и святыни: клик по фото товара или иконе увеличивает его; клик, прокрутка или Esc закрывают. */
 (function(){
-  var shop=document.querySelector('#shop .shop'); if(!shop) return;
-  var box=null;
+    var box=null;
   function close(){ if(!box) return; box.classList.remove('on'); var b=box; box=null; setTimeout(function(){b.remove()},180);
     window.removeEventListener('scroll',close); window.removeEventListener('wheel',close); window.removeEventListener('touchmove',close); document.removeEventListener('keydown',key); }
   function key(e){ if(e.key==='Escape') close(); }
-  shop.addEventListener('click',function(e){
-    var img=e.target.closest('.item img'); if(!img) return;
+  document.addEventListener('click',function(e){
+    var img=e.target.closest('#shop .item img, .relic-icon'); if(!img) return;
     e.preventDefault(); close();
     box=document.createElement('div'); box.className='zoom'; box.setAttribute('role','dialog'); box.setAttribute('aria-label',img.alt||'');
     var big=document.createElement('img'); big.src=img.currentSrc||img.src; big.alt=img.alt||''; box.appendChild(big);

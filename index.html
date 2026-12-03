@@ -431,7 +431,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
       </div>
       <div class="kv">
         <div><span>Приход</span><b>{{ site.data.contacts.phone }}<button class="copy" data-copy="{{ site.data.contacts.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | prepend: "+1" }}">копировать</button></b><b><span class="em" data-e="{{ site.data.contacts.email | split: "" | reverse | join: "" }}">{{ site.data.contacts.email | replace: "@", " [at] " }}</span><button class="copy" data-copy="" data-e="{{ site.data.contacts.email | split: "" | reverse | join: "" }}">копировать</button></b></div>
-        <p class="kv-note">По любым вопросам смело обращайтесь к настоятелю, отцу Сергию: он с радостью ответит и поможет.</p>
+        <p class="kv-note">По любым вопросам смело обращайтесь к настоятелю, отцу Сергию.</p>
         <div><span>Настоятель, иерей Сергий Косов</span><b>{{ site.data.contacts.priest_phone }}<button class="copy" data-copy="{{ site.data.contacts.priest_phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | prepend: "+1" }}">копировать</button></b><b><span class="em" data-e="{{ site.data.contacts.priest_email | split: "" | reverse | join: "" }}">{{ site.data.contacts.priest_email | replace: "@", " [at] " }}</span><button class="copy" data-copy="" data-e="{{ site.data.contacts.priest_email | split: "" | reverse | join: "" }}">копировать</button></b></div>
         <div><span>Мы в соцсетях</span><b><a href="https://www.facebook.com/StJosephOfOptinaROCOR/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/st.josephofoptina/" target="_blank" rel="noopener">Instagram</a></b></div>
       </div>

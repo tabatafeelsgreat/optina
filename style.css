@@ -352,3 +352,4 @@ footer .links{display:flex;flex-wrap:wrap;gap:1rem}
 .zoom.on img{transform:none}
 .hierarchy .person h3{font-size:1.5rem}
 .hierarchy .person .role{font-size:inherit}
+.hero-art img,#building .shots img{cursor:zoom-in}

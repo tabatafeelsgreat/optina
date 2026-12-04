@@ -222,7 +222,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:1rem}
 .patron-imgs{grid-column:1;grid-row:1/span 4;display:flex;gap:.9rem;width:clamp(240px,34vw,380px);align-items:flex-start}
 .patron-imgs figure{flex:1}
 .patron figure{margin:0}
-.patron figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.patron figure img{width:100%;height:auto;display:block;border:1px solid var(--line);cursor:zoom-in}
 .patron figcaption{font-size:.78rem;color:var(--muted);margin-top:.3rem;line-height:1.3}
 .patron h3{font-size:1.5rem}
 @media (max-width:520px){.patron{grid-template-columns:1fr}.patron>*,.patron .patron-imgs{grid-column:1;grid-row:auto}.patron-imgs{flex-direction:row;width:100%}.patron-imgs figure{flex:1}}

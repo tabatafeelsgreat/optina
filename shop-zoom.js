@@ -5,7 +5,7 @@
     window.removeEventListener('scroll',close); window.removeEventListener('wheel',close); window.removeEventListener('touchmove',close); document.removeEventListener('keydown',key); }
   function key(e){ if(e.key==='Escape') close(); }
   document.addEventListener('click',function(e){
-    var img=e.target.closest('#shop .item img, .relic-icon'); if(!img) return;
+    var img=e.target.closest('#shop .item img, .relic-icon, .patron figure img'); if(!img) return;
     e.preventDefault(); close();
     box=document.createElement('div'); box.className='zoom'; box.setAttribute('role','dialog'); box.setAttribute('aria-label',img.alt||'');
     var big=document.createElement('img'); big.src=img.currentSrc||img.src; big.alt=img.alt||''; box.appendChild(big);

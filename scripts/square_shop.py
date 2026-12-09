@@ -4,13 +4,16 @@ Uses the store's public storefront API (no keys). Keeps the manual settings
 (show, intro, store_url) and any hand-edited Russian/English names or notes
 for products that are still in Square (matched by square_id).
 """
-import html, json, re, sys, urllib.request
+import html, io, json, os, re, sys, urllib.request
 
 USER, SITE = "153971870", "900513055530914184"
 STORE = "https://shop.russianchurchvb.org/"
 API = (f"https://cdn5.editmysite.com/app/store/api/v28/editor/users/{USER}/sites/{SITE}/products"
        "?page={page}&per_page=100&include=images&visibilities[]=visible")
 PATH = "_data/shop.json"
+# Photos are copied to the site (lali 2026-12-09): some phones failed to load them from Square's CDN.
+IMG_DIR = "img/shop"
+IMG_MAX = 900  # px, longest side; cards are ~300 px wide, the zoom view gets the rest
 COLORS_RU = {"anthracite": "антрацитовая", "deep teal": "тёмно-бирюзовая", "green bay": "серо-зелёная",
              "kaffa coffee": "кофейная", "misty grey": "светло-серая", "blue grey": "серо-голубая", "blush": "пудровая"}
 # Tees of one design in several colours are shown on the site as one card with colour swatches.
@@ -221,6 +224,58 @@ def names(sq):
         return f"Футболка {model}".strip(), f"T-shirt {model}".strip()
     return sq, sq
 
+def fetch_bytes(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (parish website updater)"})
+    return urllib.request.urlopen(req, timeout=60).read()
+
+def shrink(data):
+    """JPEG bytes at most IMG_MAX px on the longest side -> (bytes, width, height)."""
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    im = im.convert("RGB")
+    im.thumbnail((IMG_MAX, IMG_MAX), Image.LANCZOS)
+    out = io.BytesIO()
+    im.save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    return out.getvalue(), im.width, im.height
+
+def img_size(path):
+    from PIL import Image
+    with Image.open(path) as im:
+        return im.width, im.height
+
+def localize(it, prev):
+    """Point it["image"] at a copy in img/shop/. The file is named after Square's upload id, so a new or
+    changed photo gets a new file and an unchanged one is not downloaded again. If Square can't be reached,
+    the previous copy (or, failing that, Square's own URL) is used."""
+    url = it.get("image") or ""
+    if not url.startswith("http"):
+        return
+    stem = re.sub(r"[^A-Za-z0-9_-]", "", os.path.splitext(url.split("?")[0].rsplit("/", 1)[-1])[0])
+    if not stem:
+        return
+    path = f"{IMG_DIR}/{stem}.jpg"
+    try:
+        if os.path.exists(path):
+            w, h = img_size(path)
+        else:
+            data, w, h = shrink(fetch_bytes(url))
+            os.makedirs(IMG_DIR, exist_ok=True)
+            with open(path, "wb") as f:
+                f.write(data)
+            print("photo saved:", path, f"{w}x{h}", f"{len(data) // 1024} KB")
+    except Exception as e:
+        print("photo not copied, item", it["square_id"], ":", e)
+        p = (prev or {}).get("image", "")
+        if p.startswith("/") and os.path.exists(p.lstrip("/")):
+            it.update(image=p, image_w=prev.get("image_w"), image_h=prev.get("image_h"))
+        return
+    it.update(image="/" + path, image_w=w, image_h=h)
+
 def num(x):
     x = round(float(x), 2)
     return int(x) if x == int(x) else f"{x:.2f}"
@@ -261,6 +316,7 @@ for p in products:
         "note_ru": "", "note_en": "",
         "sold_out": bool((p.get("badges") or {}).get("out_of_stock")),
     }
+    localize(it, old.get(p["id"]))
     it.update(grouping(it))  # group from the Square name, before any hand edits in Pages CMS
     it["square_name"] = en
     prev = old.get(p["id"])
@@ -288,6 +344,13 @@ HAT_ROW = {"hat-vintage": "0", "hat-rib": "1", "hat-pompom": "2", "hat-dad": "3"
 HAT_ROW.update({g: "!" + str(n) for n, g in enumerate(LINE_TEES)})
 items.sort(key=lambda it: (rank(it), HAT_ROW.get(it["group"], it["group"]), it.get("order", 0), it["name_en"].lower()))
 shop["items"] = items
+# Drop copies of photos no product uses any more.
+used = {it["image"].lstrip("/") for it in items if it.get("image", "").startswith("/")}
+if os.path.isdir(IMG_DIR):
+    for fn in os.listdir(IMG_DIR):
+        if fn.endswith(".jpg") and f"{IMG_DIR}/{fn}" not in used:
+            os.remove(f"{IMG_DIR}/{fn}")
+            print("photo removed:", fn)
 with open(PATH, "w", encoding="utf-8") as f:
     json.dump(shop, f, ensure_ascii=False, indent=2)
     f.write("\n")

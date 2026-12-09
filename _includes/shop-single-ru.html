@@ -1,6 +1,6 @@
 {% assign nm = it.name_ru | default: it.name_ru %}{% assign nt = it.note_ru %}
       <article class="item{% if it.sold_out %} out{% endif %}">
-        {% if it.image and it.image != "" %}<img src="{{ it.image | relative_url }}" alt="{{ nm | escape }}" loading="lazy">{% else %}<span class="item-noimg" aria-hidden="true"></span>{% endif %}
+        {% if it.image and it.image != "" %}<img src="{{ it.image | relative_url }}"{% if it.image_w %} width="{{ it.image_w }}" height="{{ it.image_h }}"{% endif %} alt="{{ nm | escape }}" loading="lazy" decoding="async">{% else %}<span class="item-noimg" aria-hidden="true"></span>{% endif %}
         <span class="rubric">{% case it.kind %}{% when "candles" %}Свечи{% when "icons" %}Иконы и картины{% when "crafts" %}Поделки{% endcase %}</span>
         <h3>{{ nm }}</h3>
         {% if nt and nt != "" %}<small class="muted">{{ nt }}</small>{% endif %}

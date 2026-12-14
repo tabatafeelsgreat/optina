@@ -1,0 +1,436 @@
+{
+  "source": "Google Calendar",
+  "days": [
+    {
+      "date": "2026-12-19",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "feasts": [
+        {
+          "ru": "Рождество Господа и Спаса нашего Иисуса Христа",
+          "en": "The Nativity according to the Flesh of Our Lord, God, and Savior Jesus Christ",
+          "big": true
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-01-09",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "feasts": [
+        {
+          "ru": "Мучеников 14000 младенцев, от Ирода в Вифлееме избиенных",
+          "en": "The 14,000 Infants (Holy Innocents) slain by Herod at Bethlehem",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-01-14",
+      "feasts": [
+        {
+          "ru": "Обрезание Господне",
+          "en": "The Circumcision of Our Lord Jesus Christ",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-01-15",
+      "feasts": [
+        {
+          "ru": "прп. Серафима, Саровского чудотворца",
+          "en": "St. Seraphim, wonderworker of Sarov",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-01-16",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "feasts": [
+        {
+          "ru": "Навечерие Богоявления (Крещенский сочельник)",
+          "en": "Eve of the Theophany",
+          "big": true
+        }
+      ],
+      "services": [
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Навечерие Богоявления (Крещенский сочельник)",
+          "en": "The Nativity of Christ (Christmas Eve)"
+        },
+        {
+          "time": "19:00",
+          "time_en": "7:00 pm",
+          "ru": "Исповедь",
+          "en": "Confession"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-30",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-31",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-03",
+      "feasts": [
+        {
+          "ru": "Прп. Максима Грека",
+          "en": "St. Maximus the Greek, monk, of Russia",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-02-05",
+      "feasts": [
+        {
+          "ru": "Собор новомучеников и исповедников Церкви Русской",
+          "en": "Sunday of the Holy New Martyrs and Confessors of Russia",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-02-06",
+      "feasts": [
+        {
+          "ru": "Блж. Ксении Петербургской",
+          "en": "St. Xenia of St. Petersburg, fool-for-Christ",
+          "big": false
+        }
+      ],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-07",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-09",
+      "feasts": [
+        {
+          "ru": "Перенесение мощей свт. Иоанна Златоуста",
+          "en": "Translation of the relics of St. John Chrysostom, archbishop of Constantinople",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-02-13",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-14",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    }
+  ]
+}

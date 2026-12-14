@@ -475,7 +475,15 @@ document.querySelectorAll('.item.group').forEach(function(card){
   var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   var items=[],d=new Date();d.setHours(0,0,0,0);
-  for(var i=0;i<120;i++){
+  /* Services and feasts from the parish Google Calendar (_data/calendar.json, updated automatically). If it is empty, the old schedule below is used. */
+  function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  var cal={{ site.data.calendar.days | jsonify }}||[],today=iso(d);
+  cal.forEach(function(c){
+    if(c.date<today)return;var p=c.date.split('-');
+    var fs=c.feasts||[],ss=c.services||[];
+    items.push({d:new Date(+p[0],p[1]-1,+p[2]),f:fs.length?{en:fs.map(function(f){return esc(f.en)}).join('<br>'),big:fs.some(function(f){return f.big})}:null,svc:ss.map(function(s){return esc(s.time_en+' '+s.en)}).join('<br>')});
+  });
+  if(!items.length)for(var i=0;i<120;i++){
     var k=iso(d),dow=d.getDay(),f=map[k],svc=null;
     {% capture t %}{% include time.html t=site.data.schedule.saturday.time %} {{ site.data.schedule.saturday[page.lang] }}{% endcapture %}if(dow===6)svc={{ t | strip | jsonify }};
     {% capture t %}{% include time.html t=site.data.schedule.sunday.time %} {{ site.data.schedule.sunday[page.lang] }}{% endcapture %}if(dow===0)svc={{ t | strip | jsonify }};
@@ -487,7 +495,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
   function render(n){
     items.slice(shown,shown+n).forEach(function(it){
       var el=document.createElement('div');el.className='up'+(it.f&&it.f.big?' big':'');
-      el.innerHTML='<span class="d">'+mn[it.d.getMonth()]+' '+it.d.getDate()+'<small>'+wd[it.d.getDay()]+'</small></span><span>'+(it.f?'<span class="feast">'+it.f.en+'</span><br>':'')+'<span class="svc">'+(it.svc||'')+'</span></span>';
+      el.innerHTML='<span class="d">'+mn[it.d.getMonth()]+' '+it.d.getDate()+'<small>'+wd[it.d.getDay()]+'</small></span><span>'+(it.f?'<span class="feast">'+it.f.en+'</span>'+(it.svc?'<br>':''):'')+'<span class="svc">'+(it.svc||'')+'</span></span>';
       box.appendChild(el);
     });
     shown+=n;more.hidden=shown>=items.length;

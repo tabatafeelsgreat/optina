@@ -1,0 +1,29 @@
+name: Update services from Google Calendar
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet icalendar recurring_ical_events
+      - run: python3 scripts/gcal.py
+        env:
+          GCAL_ICS_URL: ${{ secrets.GCAL_ICS_URL }}
+      - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "nothing new"; exit 0; fi
+          git config user.name "parish-site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/calendar.json
+          git commit -m "Update services from Google Calendar"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

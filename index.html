@@ -476,7 +476,15 @@ document.querySelectorAll('.item.group').forEach(function(card){
   var wd=['вс','пн','вт','ср','чт','пт','сб'],mn=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   var items=[],d=new Date();d.setHours(0,0,0,0);
-  for(var i=0;i<120;i++){
+  /* Службы и праздники из церковного Google Календаря (_data/calendar.json, обновляется автоматически). Если он пуст, работает старое расписание ниже. */
+  function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  var cal={{ site.data.calendar.days | jsonify }}||[],today=iso(d);
+  cal.forEach(function(c){
+    if(c.date<today)return;var p=c.date.split('-');
+    var fs=c.feasts||[],ss=c.services||[];
+    items.push({d:new Date(+p[0],p[1]-1,+p[2]),f:fs.length?{ru:fs.map(function(f){return esc(f.ru)}).join('<br>'),big:fs.some(function(f){return f.big})}:null,svc:ss.map(function(s){return esc(s.time+' '+s.ru)}).join('<br>')});
+  });
+  if(!items.length)for(var i=0;i<120;i++){
     var k=iso(d),dow=d.getDay(),f=map[k],svc=null;
     {% capture t %}{% include time.html t=site.data.schedule.saturday.time %} {{ site.data.schedule.saturday[page.lang] }}{% endcapture %}if(dow===6)svc={{ t | strip | jsonify }};
     {% capture t %}{% include time.html t=site.data.schedule.sunday.time %} {{ site.data.schedule.sunday[page.lang] }}{% endcapture %}if(dow===0)svc={{ t | strip | jsonify }};
@@ -488,7 +496,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
   function render(n){
     items.slice(shown,shown+n).forEach(function(it){
       var el=document.createElement('div');el.className='up'+(it.f&&it.f.big?' big':'');
-      el.innerHTML='<span class="d">'+it.d.getDate()+' '+mn[it.d.getMonth()].slice(0,3)+'<small>'+wd[it.d.getDay()]+'</small></span><span>'+(it.f?'<span class="feast">'+it.f.ru+'</span><br>':'')+'<span class="svc">'+(it.svc||'')+'</span></span>';
+      el.innerHTML='<span class="d">'+it.d.getDate()+' '+mn[it.d.getMonth()].slice(0,3)+'<small>'+wd[it.d.getDay()]+'</small></span><span>'+(it.f?'<span class="feast">'+it.f.ru+'</span>'+(it.svc?'<br>':''):'')+'<span class="svc">'+(it.svc||'')+'</span></span>';
       box.appendChild(el);
     });
     shown+=n;more.hidden=shown>=items.length;

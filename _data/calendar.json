@@ -110,6 +110,18 @@
       ]
     },
     {
+      "date": "2027-01-06",
+      "feasts": [],
+      "services": [
+        {
+          "time": "18:00",
+          "time_en": "6:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
       "date": "2027-01-07",
       "feasts": [
         {
@@ -118,7 +130,14 @@
           "big": true
         }
       ],
-      "services": []
+      "services": [
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
     },
     {
       "date": "2027-01-09",
@@ -239,7 +258,7 @@
           "time": "17:00",
           "time_en": "5:00 pm",
           "ru": "Навечерие Богоявления (Крещенский сочельник)",
-          "en": "The Nativity of Christ (Christmas Eve)"
+          "en": "Eve of the Theophany"
         },
         {
           "time": "19:00",
@@ -416,6 +435,382 @@
     },
     {
       "date": "2027-02-14",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-15",
+      "feasts": [
+        {
+          "ru": "Сретение Господа Нашего Иисуса Христа",
+          "en": "The Meeting of Our Lord, God, and Savior Jesus Christ",
+          "big": true
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-02-19",
+      "feasts": [
+        {
+          "ru": "Неделя мясопустная, о Страшном суде. Заговенье на мясо",
+          "en": "Meat-fare Sunday",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-02-20",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-21",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-22",
+      "feasts": [
+        {
+          "ru": "свт. Тихона, патриарха Московского и всея России",
+          "en": "New Hiero-confessor Tikhon, patriarch of Moscow and all Russia",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-02-27",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-06",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-07",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "feasts": [
+        {
+          "ru": "Обретение мощей блж. Матроны Московской",
+          "en": "Finding of the Relics of St. Matrona of Moscow",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-03-13",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "feasts": [
+        {
+          "ru": "Иконы Божией Матери, именуемой \"Державная\"",
+          "en": "Appearance of the Kolomenskoye “Reigning” Icon of the Most Holy Theotokos",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-03-20",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-21",
+      "feasts": [
+        {
+          "ru": "Иконы Божией Матери \"Знамение\" Курской-Коренной",
+          "en": "“Kursk Root” Icon of the Sign of the Most Holy Theotokos",
+          "big": false
+        }
+      ],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-27",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-28",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-03",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-04",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-05",
+      "feasts": [
+        {
+          "ru": "Похвала Пресвятой Богородицы",
+          "en": "Laudation of the Most Holy Theotokos",
+          "big": false
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-04-07",
+      "feasts": [
+        {
+          "ru": "Преставление свт. Тихона, патриарха Московского и всея России",
+          "en": "New Hiero-confessor Tikhon, patriarch of Moscow and all Russia",
+          "big": false
+        },
+        {
+          "ru": "Благовещение Пресвятой Богородицы",
+          "en": "The Annunciation of Our Most Holy Lady the Theotokos and Ever-Virgin Mary",
+          "big": true
+        }
+      ],
+      "services": []
+    },
+    {
+      "date": "2027-04-10",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист",
+          "en": "Akathist"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение",
+          "en": "Vespers"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-11",
       "feasts": [],
       "services": [
         {

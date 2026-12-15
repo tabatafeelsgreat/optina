@@ -8,14 +8,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -44,14 +44,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -75,39 +75,25 @@
     },
     {
       "date": "2027-01-02",
-      "feasts": [],
-      "services": [
+      "feasts": [
         {
-          "time": "16:00",
-          "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
-        },
-        {
-          "time": "17:00",
-          "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Все богослужения отменены",
+          "en": "All services are canceled",
+          "big": false
         }
-      ]
+      ],
+      "services": []
     },
     {
       "date": "2027-01-03",
-      "feasts": [],
-      "services": [
+      "feasts": [
         {
-          "time": "9:00",
-          "time_en": "9:00 am",
-          "ru": "Часы, исповедь",
-          "en": "Hours, confession"
-        },
-        {
-          "time": "9:30",
-          "time_en": "9:30 am",
-          "ru": "Божественная литургия",
-          "en": "Divine Liturgy"
+          "ru": "Все богослужения отменены",
+          "en": "All services are canceled",
+          "big": false
         }
-      ]
+      ],
+      "services": []
     },
     {
       "date": "2027-01-06",
@@ -116,8 +102,8 @@
         {
           "time": "18:00",
           "time_en": "6:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, исповедь",
+          "en": "Evening Service and Confession"
         }
       ]
     },
@@ -146,14 +132,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -176,53 +162,20 @@
       ]
     },
     {
-      "date": "2027-01-11",
-      "feasts": [
-        {
-          "ru": "Мучеников 14000 младенцев, от Ирода в Вифлееме избиенных",
-          "en": "The 14,000 Infants (Holy Innocents) slain by Herod at Bethlehem",
-          "big": false
-        }
-      ],
-      "services": []
-    },
-    {
-      "date": "2027-01-14",
-      "feasts": [
-        {
-          "ru": "Обрезание Господне",
-          "en": "The Circumcision of Our Lord Jesus Christ",
-          "big": false
-        }
-      ],
-      "services": []
-    },
-    {
-      "date": "2027-01-15",
-      "feasts": [
-        {
-          "ru": "прп. Серафима, Саровского чудотворца",
-          "en": "St. Seraphim, wonderworker of Sarov",
-          "big": false
-        }
-      ],
-      "services": []
-    },
-    {
       "date": "2027-01-16",
       "feasts": [],
       "services": [
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -245,44 +198,20 @@
       ]
     },
     {
-      "date": "2027-01-18",
-      "feasts": [
-        {
-          "ru": "Навечерие Богоявления (Крещенский сочельник)",
-          "en": "Eve of the Theophany",
-          "big": true
-        }
-      ],
-      "services": [
-        {
-          "time": "17:00",
-          "time_en": "5:00 pm",
-          "ru": "Навечерие Богоявления (Крещенский сочельник)",
-          "en": "Eve of the Theophany"
-        },
-        {
-          "time": "19:00",
-          "time_en": "7:00 pm",
-          "ru": "Исповедь",
-          "en": "Confession"
-        }
-      ]
-    },
-    {
       "date": "2027-01-23",
       "feasts": [],
       "services": [
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -311,14 +240,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -339,17 +268,6 @@
           "en": "Divine Liturgy"
         }
       ]
-    },
-    {
-      "date": "2027-02-03",
-      "feasts": [
-        {
-          "ru": "Прп. Максима Грека",
-          "en": "St. Maximus the Greek, monk, of Russia",
-          "big": false
-        }
-      ],
-      "services": []
     },
     {
       "date": "2027-02-05",
@@ -375,14 +293,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -405,31 +323,20 @@
       ]
     },
     {
-      "date": "2027-02-09",
-      "feasts": [
-        {
-          "ru": "Перенесение мощей свт. Иоанна Златоуста",
-          "en": "Translation of the relics of St. John Chrysostom, archbishop of Constantinople",
-          "big": false
-        }
-      ],
-      "services": []
-    },
-    {
       "date": "2027-02-13",
       "feasts": [],
       "services": [
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -480,14 +387,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -527,14 +434,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -563,14 +470,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -610,14 +517,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -657,14 +564,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -699,14 +606,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -735,14 +642,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },
@@ -779,14 +686,14 @@
       "date": "2027-04-07",
       "feasts": [
         {
-          "ru": "Преставление свт. Тихона, патриарха Московского и всея России",
-          "en": "New Hiero-confessor Tikhon, patriarch of Moscow and all Russia",
-          "big": false
-        },
-        {
           "ru": "Благовещение Пресвятой Богородицы",
           "en": "The Annunciation of Our Most Holy Lady the Theotokos and Ever-Virgin Mary",
           "big": true
+        },
+        {
+          "ru": "Преставление свт. Тихона, патриарха Московского и всея России",
+          "en": "New Hiero-confessor Tikhon, patriarch of Moscow and all Russia",
+          "big": false
         }
       ],
       "services": []
@@ -798,14 +705,14 @@
         {
           "time": "16:00",
           "time_en": "4:00 pm",
-          "ru": "Акафист",
-          "en": "Akathist"
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
         },
         {
           "time": "17:00",
           "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение",
-          "en": "Vespers"
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
         }
       ]
     },

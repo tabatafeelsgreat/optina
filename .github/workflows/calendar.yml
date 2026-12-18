@@ -1,6 +1,7 @@
 name: Update services from Google Calendar
-# Runs only on request (Actions → Run workflow, or via the API).
 on:
+  schedule:
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

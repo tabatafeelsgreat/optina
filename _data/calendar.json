@@ -740,6 +740,24 @@
           "en": "Divine Liturgy"
         }
       ]
+    },
+    {
+      "date": "2027-04-17",
+      "feasts": [],
+      "services": [
+        {
+          "time": "16:00",
+          "time_en": "4:00 pm",
+          "ru": "Акафист Курско-Коренной иконе Божией Матери",
+          "en": "Akathist to the Kursk-Root Icon of the Mother of God"
+        },
+        {
+          "time": "17:00",
+          "time_en": "5:00 pm",
+          "ru": "Вечернее богослужение, панихида, исповедь",
+          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
+        }
+      ]
     }
   ]
 }

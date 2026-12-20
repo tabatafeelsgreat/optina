@@ -2,24 +2,6 @@
   "source": "Google Calendar",
   "days": [
     {
-      "date": "2026-12-19",
-      "feasts": [],
-      "services": [
-        {
-          "time": "16:00",
-          "time_en": "4:00 pm",
-          "ru": "Акафист святителю Николаю Чудотворцу",
-          "en": "Akathist to Saint Nicholas the Wonderworker"
-        },
-        {
-          "time": "17:00",
-          "time_en": "5:00 pm",
-          "ru": "Вечернее богослужение, панихида, исповедь",
-          "en": "Evening Service, Panikhida (Memorial Service), and Confession"
-        }
-      ]
-    },
-    {
       "date": "2026-12-20",
       "feasts": [],
       "services": [
@@ -756,6 +738,24 @@
           "time_en": "5:00 pm",
           "ru": "Вечернее богослужение, панихида, исповедь",
           "en": "Evening Service, Panikhida (Memorial Service), and Confession"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-18",
+      "feasts": [],
+      "services": [
+        {
+          "time": "9:00",
+          "time_en": "9:00 am",
+          "ru": "Часы, исповедь",
+          "en": "Hours, confession"
+        },
+        {
+          "time": "9:30",
+          "time_en": "9:30 am",
+          "ru": "Божественная литургия",
+          "en": "Divine Liturgy"
         }
       ]
     }

@@ -29,8 +29,9 @@ def clean(s):
 
 
 def tidy_ru(s):
-    """Russian typography: "..." -> «...», first letter capitalised."""
+    """Russian typography: "..." -> «...», first letter capitalised, one spelling of the Kursk-Root icon."""
     s = re.sub(r'["“„]([^"“”„]+)["”“]', r"«\1»", s)
+    s = re.sub(r"Курск(?:ая|ой|ую)[ -](?=Коренн)", "Курско-", s)
     return s[:1].upper() + s[1:]
 
 

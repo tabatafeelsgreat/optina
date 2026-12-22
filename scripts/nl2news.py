@@ -42,6 +42,13 @@ def recent_covers(n=15):
             out.append(dhash(m.group(1)))
     return out
 
+NAV = {"сайт", "website", "записки", "prayer names", "пожертвовать", "give", "donate", "лавка", "shop"}
+
+def is_nav(txt):
+    # the email's top menu bar: "Сайт · Website · Записки · Prayer names · ..."
+    parts = [x.strip().lower() for x in txt.split("·")]
+    return len(parts) >= 3 and all(x in NAV for x in parts)
+
 def norm(s):
     return re.sub(r"\W+", "", s.lower())
 
@@ -74,7 +81,7 @@ def convert(page, ru_title, en_title):
     ru, en, prev = [], [], None
     for bl in blocks:
         txt = "\n".join(bl)
-        if txt == prev or norm(txt) in skip or re.fullmatch(r"(OPTINA|ОПТИНА)\n.*VIRGINIA", txt):
+        if txt == prev or norm(txt) in skip or re.fullmatch(r"(OPTINA|ОПТИНА)\n.*VIRGINIA", txt) or is_nav(txt):
             continue
         prev = txt
         cyr = len(re.findall(r"[А-Яа-яЁё]", txt)); lat = len(re.findall(r"[A-Za-z]", txt))

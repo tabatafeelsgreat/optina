@@ -163,9 +163,9 @@ lang: en
     <div class="history">
       <div class="goal" id="fund" data-raised="{{ site.data.fund.raised }}" data-goal="{{ site.data.fund.goal }}" aria-label="Building fund">
         <p class="rubric">Building fund</p>
-        <div class="nums"><b id="fundRaised">$81,802</b><span class="muted" id="fundGoal">of $1,500,000</span></div>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ site.data.fund.goal }}" aria-valuenow="{{ site.data.fund.raised }}"><i id="fundBar" style="width:5%"></i></div>
-        <p class="muted" id="fundNote">5% raised. $1,418,198 to go.</p>
+        <div class="nums"><b id="fundRaised">$128,251.52</b><span class="muted" id="fundGoal">of $1,500,000</span></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ site.data.fund.goal }}" aria-valuenow="{{ site.data.fund.raised }}"><i id="fundBar" style="width:8.6%"></i></div>
+        <p class="muted" id="fundNote">8.6% raised. $1,371,748.48 to go.</p>
         <div style="display:flex;flex-wrap:wrap;gap:.6rem"><a class="btn" href="https://give.tithe.ly/?formId=73fe175c-5443-48c8-a86a-075c95ec864e" target="_blank" rel="noopener">Give</a><a class="btn ghost" href="#donate">Other ways to give</a></div><p class="muted" style="margin-top:.7rem">Card, bank account or Apple Pay, one-time or monthly. Also <a href="https://www.paypal.com/donate?campaign_id=HCCVV7HA4FDZ4" target="_blank" rel="noopener">via PayPal</a> or Zelle: <b>757-390-2426</b><button class="copy" data-copy="7573902426">copy</button></p>
       </div>
       <div>
@@ -552,7 +552,7 @@ document.querySelectorAll('.item.group').forEach(function(card){
   (function(){
     var f=document.getElementById('fund');if(!f)return;
     var r=+f.dataset.raised,g=+f.dataset.goal,pct=Math.min(100,r/g*100);
-    var m=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
+    var m=function(v){var c=Math.round(v*100)/100;return '$'+c.toLocaleString('en-US',{minimumFractionDigits:c%1?2:0,maximumFractionDigits:2})};
     document.getElementById('fundRaised').textContent=m(r);
     document.getElementById('fundGoal').textContent='of '+m(g);
     document.getElementById('fundBar').style.width=Math.max(pct,1)+'%';

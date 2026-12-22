@@ -353,3 +353,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:1rem}
 .hierarchy .person h3{font-size:1.5rem}
 .hierarchy .person .role{font-size:inherit}
 .hero-art img,#building .shots img{cursor:zoom-in}
+.hierarchy .person{grid-template-columns:8.5rem minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:1.15rem}
+.hierarchy .person h3{grid-column:1/-1;margin-bottom:.55rem}
+.hierarchy .portrait{grid-column:1;grid-row:2/span 2;width:100%;height:auto;display:block;border-radius:.2rem}
+.hierarchy .role,.hierarchy .person-links{grid-column:2}
+.hierarchy .role{line-height:1.45}
+.hierarchy .person-links{align-content:start}
+@media (max-width:480px){.hierarchy .person{grid-template-columns:7rem minmax(0,1fr);column-gap:1rem}}

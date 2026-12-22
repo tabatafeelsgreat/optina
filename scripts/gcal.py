@@ -28,6 +28,12 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip(" .")
 
 
+def tidy_ru(s):
+    """Russian typography: "..." -> «...», first letter capitalised."""
+    s = re.sub(r'["“„]([^"“”„]+)["”“]', r"«\1»", s)
+    return s[:1].upper() + s[1:]
+
+
 def split_title(title):
     """'Акафист | Akathist' -> ('Акафист', 'Akathist'); None if the title is not bilingual."""
     for sep in (" | ", " / "):
@@ -35,7 +41,7 @@ def split_title(title):
             ru, en = title.split(sep, 1)
             ru, en = clean(ru), clean(en)
             if CYR.search(ru) and LAT.search(en) and not CYR.search(en):
-                return ru, en
+                return tidy_ru(ru), en
     return None
 
 

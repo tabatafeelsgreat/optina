@@ -1,5 +1,5 @@
 ---
-title: "📚Молебен на начало учебного года"
+title: "📚 Молебен на начало учебного года"
 title_en: "Moleben for the Beginning of the School Year"
 date: 2026-08-27
 image: "https://mcusercontent.com/e4b5fdbc56722abc123064202/images/dc4e5e8d-21e8-bd82-39a3-d32f89e53a5a.jpg"

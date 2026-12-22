@@ -79,7 +79,7 @@ HAT_GROUPS = {
 }
 HAT_SWATCH = {"navy": "#1f2a44", "red": "#b01c30", "pink": "#ee7fa6", "light blue": "#b2cce0", "white": "#ffffff",
               "burgundy": "#a8283a", "grey": "#807f7f", "gold": "#f0a21d", "dark teal": "#3d5f66", "blue": "#4a77c0"}
-HAT_RU = {"navy": "тёмно-синий", "red": "красный", "pink": "розовый", "light blue": "голубой", "white": "белый",
+HAT_RU = {"black": "чёрный", "navy": "тёмно-синий", "red": "красный", "pink": "розовый", "light blue": "голубой", "white": "белый",
           "burgundy": "бордовый", "grey": "серый", "gold": "золотистый", "dark teal": "тёмно-бирюзовый", "blue": "синий"}
 
 def hat_grouping(it):

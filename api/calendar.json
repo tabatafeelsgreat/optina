@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /api/calendar.json
+---
+{{ site.data.calendar | jsonify }}

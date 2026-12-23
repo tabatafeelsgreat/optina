@@ -86,6 +86,14 @@ def split_langs(bl):
             (ru if cur is None else cur).append(l)
     return ru, en
 
+EN_DATE = r"\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|\b(January|February|March|April|May|June|July|August|September|October|November|December)\b"
+
+def is_neutral(bl):
+    """Only an address, time or account in Latin letters: a Russian letter has these too."""
+    t = "\n".join(bl)
+    return bool(re.search(r"[\d@]", t)) and not re.search(CYR, t) and not re.search(EN_DATE, t) \
+        and not any(is_en_line(l) for l in bl)
+
 def convert(page, ru_title, en_title):
     imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', page)
             if "mcusercontent.com" in u and not any(x in u for x in LOGOS)]
@@ -112,7 +120,7 @@ def convert(page, ru_title, en_title):
         elif cur:
             blocks.append(cur); cur = []
     skip = {norm(ru_title), norm(en_title)}
-    ru, en, prev = [], [], None
+    ru, en, prev, last = [], [], None, None
     for bl in blocks:
         txt = "\n".join(bl)
         if txt == prev or norm(txt) in skip or re.fullmatch(r"(OPTINA|ОПТИНА)\n.*VIRGINIA", txt) or is_nav(txt):
@@ -120,9 +128,14 @@ def convert(page, ru_title, en_title):
         prev = txt
         if not re.search(CYR, txt) and not re.search(LAT, txt):
             continue
-        for lines, out in zip(split_langs(bl), (ru, en)):
+        if last is not None and is_neutral(bl):  # stays with the text above it
+            parts = (bl, []) if last is ru else ([], bl)
+        else:
+            parts = split_langs(bl)
+        for lines, out in zip(parts, (ru, en)):
             if not lines:
                 continue
+            last = out
             t = "\n".join(lines)
             if len(lines) == 1 and len(t) < 60 and t == t.upper():
                 out.append(f"<p><strong>{html.escape(t)}</strong></p>")

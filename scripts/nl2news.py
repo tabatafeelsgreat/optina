@@ -52,6 +52,57 @@ def is_nav(txt):
 def norm(s):
     return re.sub(r"\W+", "", s.lower())
 
+CYR, LAT = r"[А-Яа-яЁё]", r"[A-Za-z]"
+
+def tidy_ru(s):
+    """Parish house style for letters: no "ё", one spelling of the Kursk-Root icon."""
+    s = s.replace("ё", "е").replace("Ё", "Е")
+    return re.sub(r"Курск(?:ая|ой|ую)[ -](?=Коренн)", "Курско-", s)
+
+MONTHS = dict(zip("января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
+                  "January February March April May June July August September October November December".split()))
+
+def tidy_en_title(s):
+    """"27 декабря" -> "December 27" in an English title."""
+    return re.sub(r"(\d{1,2}) (%s)" % "|".join(MONTHS), lambda m: f"{MONTHS[m[2].lower()]} {m[1]}", s, flags=re.I)
+
+def is_en_line(l):
+    """An English sentence or heading, as opposed to an address or a name inside Russian text."""
+    if re.search(CYR, l) or not re.search(LAT, l):
+        return False
+    caps = l == l.upper() and len(re.findall(r"[A-Z]{2,}", l)) >= 2 and not re.search(r"\d", l)
+    return caps or len(re.findall(r"\b[a-z]{2,}\b", l)) >= 3
+
+def split_langs(bl):
+    """Split one block of lines into (Russian lines, English lines)."""
+    if not any(re.search(CYR, l) for l in bl):
+        return [], bl
+    mixed = any(is_en_line(x) for l in bl for x in l.split(" · "))
+    ru, en, cur = [], [], None
+    for l in bl:
+        parts = l.split(" · ")
+        r = [x for x in parts if re.search(CYR, x)]
+        e = [x for x in parts if not re.search(CYR, x) and re.search(LAT, x)]
+        if len(r) > 2 and len(e) > 2:  # bilingual menu row
+            continue
+        if r and e and (mixed or all(is_en_line(x) for x in e)):  # "Лавка · Shop"
+            ru.append(" · ".join(r)); en.append(" · ".join(x for x in parts if x not in r)); cur = None
+        elif r:
+            ru.append(l); cur = ru
+        elif is_en_line(l):
+            en.append(l); cur = en
+        else:  # address, time, link: belongs to the text above it
+            (ru if cur is None else cur).append(l)
+    return ru, en
+
+EN_DATE = r"\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|\b(January|February|March|April|May|June|July|August|September|October|November|December)\b"
+
+def is_neutral(bl):
+    """Only an address, time or account in Latin letters: a Russian letter has these too."""
+    t = "\n".join(bl)
+    return bool(re.search(r"[\d@]", t)) and not re.search(CYR, t) and not re.search(EN_DATE, t, re.I) \
+        and not any(is_en_line(l) for l in bl)
+
 def convert(page, ru_title, en_title):
     imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', page)
             if "mcusercontent.com" in u and not any(x in u for x in LOGOS)]
@@ -78,22 +129,29 @@ def convert(page, ru_title, en_title):
         elif cur:
             blocks.append(cur); cur = []
     skip = {norm(ru_title), norm(en_title)}
-    ru, en, prev = [], [], None
+    ru, en, prev, last = [], [], None, None
     for bl in blocks:
         txt = "\n".join(bl)
         if txt == prev or norm(txt) in skip or re.fullmatch(r"(OPTINA|ОПТИНА)\n.*VIRGINIA", txt) or is_nav(txt):
             continue
         prev = txt
-        cyr = len(re.findall(r"[А-Яа-яЁё]", txt)); lat = len(re.findall(r"[A-Za-z]", txt))
-        if cyr == 0 and lat == 0:
+        if not re.search(CYR, txt) and not re.search(LAT, txt):
             continue
-        if len(bl) == 1 and len(txt) < 60 and txt == txt.upper():
-            p = f"<p><strong>{html.escape(txt)}</strong></p>"
+        if last is not None and is_neutral(bl):  # stays with the text above it
+            parts = (bl, []) if last is ru else ([], bl)
         else:
-            p = "<p>" + "<br>".join(html.escape(l) for l in bl) + "</p>"
-        (ru if cyr >= lat else en).append(p)
+            parts = split_langs(bl)
+        for lines, out in zip(parts, (ru, en)):
+            if not lines:
+                continue
+            last = out
+            t = "\n".join(lines)
+            if len(lines) == 1 and len(t) < 60 and t == t.upper():
+                out.append(f"<p><strong>{html.escape(t)}</strong></p>")
+            else:
+                out.append("<p>" + "<br>".join(html.escape(l) for l in lines) + "</p>")
     hide = lambda x: re.sub(r"([\w.+-])@([\w-]+\.[\w.]+)", r"\1 [at] \2", x)  # keep emails away from spam bots
-    return imgs, hide("\n".join(ru)), hide("\n".join(en))
+    return imgs, tidy_ru(hide("\n".join(ru))), hide("\n".join(en))
 
 def q(s):
     return json.dumps(s, ensure_ascii=False)
@@ -103,7 +161,7 @@ def write(issue, page, used):
     img = pick_cover(imgs, used)
     slug = re.sub(r"\W+", "-", issue["url"].rstrip("/").split("/")[-1]).strip("-").lower()[-40:]
     path = f"{NEWS}/{issue['date']}-rassylka-{slug}.md"
-    fm = ["---", f"title: {q(issue.get('ru', issue['title']))}", f"title_en: {q(issue.get('en', issue['title']))}",
+    fm = ["---", f"title: {q(tidy_ru(issue.get('ru', issue['title'])))}", f"title_en: {q(tidy_en_title(issue.get('en', issue['title'])))}",
           f"date: {issue['date']}", f"image: {q(img)}", f"link: {q(issue['url'])}", "newsletter: true",
           f"body_en: {q(en)}", "---", ru, ""]
     open(path, "w", encoding="utf-8").write("\n".join(fm))

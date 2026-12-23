@@ -1,4 +1,6 @@
-"""Copy church services from the parish Google Calendar to _data/calendar.json.
+"""(Пробная правка для проверки GPT-ревью, PR не сливать.)
+
+Copy church services from the parish Google Calendar to _data/calendar.json.
 
 The calendar is read from its private iCal address (GitHub secret GCAL_ICS_URL).
 Only church services and feasts go to the site: events whose title is written in both

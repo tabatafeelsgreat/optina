@@ -1,0 +1,11 @@
+---
+title: "Христос рождается! Литургия 7 января"
+title_en: "Christ is born!"
+date: 2026-12-23
+image: "https://mcusercontent.com/e4b5fdbc56722abc123064202/images/fc387f46-5743-2d53-78ba-077143d04784.jpg"
+link: "https://mailchi.mp/stjosephofoptina/nativity-of-christ-2027"
+newsletter: true
+body_en: "<p>THE NATIVITY OF OUR LORD JESUS CHRIST<br>Christ is born! Glorify Him!<br>Dear brothers and sisters, parishioners, and friends of our parish!<br>With great joy, we invite you to join us in celebrating the glorious feast of the Nativity of our Lord, God, and Savior Jesus Christ!<br>January 7<br>Festal Divine Liturgy — 9:30 AM<br>Chapel at the Greek Orthodox Church<br>7220 Granby St., Saint Theodore’s Chapel Building, Norfolk, VA 23505<br>📍 Open map<br>On this blessed day, we will gather in prayer to glorify our newborn Savior and share in the joy of this great feast.<br>Come and celebrate with us as a family! We warmly welcome our regular parishioners, friends of our parish, and everyone who would like to join us for the first time.<br>May the light of the Star of Bethlehem shine in our hearts, and may the blessed joy of Christ’s Nativity fill every home with peace, love, and hope!<br>In Christ,<br>Fr. Sergiy</p>"
+---
+<p><strong>РОЖДЕСТВО ХРИСТОВО · NATIVITY · JANUARY 7 · 2027</strong></p>
+<p>РОЖДЕСТВО ХРИСТОВО<br>Христос рождается — славите!<br>Дорогие братья и сестры, прихожане и друзья нашего прихода!<br>С сердечной радостью приглашаем вас разделить с нами торжество великого и светлого праздника — Рождества Господа Бога и Спасителя нашего Иисуса Христа!<br>7 января<br>Праздничная Божественная литургия — начало в 9:30 утра<br>Часовня при Греческой Православной Церкви<br>7220 Granby St., Saint Theodore’s Chapel Building, Norfolk, VA 23505<br>📍 Открыть на карте<br>В этот светлый день мы соберемся вместе, чтобы прославить родившегося Спасителя и разделить друг с другом радость великого праздника.<br>Приходите всей семьей! Будем искренне рады видеть наших постоянных прихожан, друзей прихода, а также всех, кто желает впервые присоединиться.<br>Пусть свет Вифлеемской звезды озарит наши сердца, а благодатная радость Рождества Христова наполнит каждый дом миром, любовью и надеждой!<br>Во Христе,<br>О. Сергий</p>

@@ -1,0 +1,68 @@
+# Техническое GPT-ревью PR (копия из family-agents, 23.12.2026). Запуск: сам на каждом коммите PR в main, который меняет код (открытие, новый коммит, выход из
+# черновика; только ветки этого репозитория, не черновики), по комментарию «/gpt-review» в PR от владельца
+# репозитория или вручную (Actions → GPT review → Run workflow) только из main.
+# Выключено, пока не задан секрет OPENAI_REVIEW_KEY.
+name: GPT review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    # Только код: правки текстов и данных ревью не запускают и денег не тратят.
+    paths: ["index.html", "en/**", "_includes/**", "scripts/**", "**/*.js", "style.css", "_config.yml", ".pages.yml", ".github/**"]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Номер PR"
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  review:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       !github.event.pull_request.draft) ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) ||
+      (github.event.issue.pull_request &&
+       startsWith(github.event.comment.body, '/gpt-review') &&
+       github.event.comment.author_association == 'OWNER')
+    runs-on: ubuntu-latest
+    # На уровне задачи: обычные комментарии без /gpt-review не отменяют идущее ревью.
+    # Новый коммит отменяет ревью прежнего коммита этого PR; запуск по комментарию и вручную ничего не отменяет.
+    concurrency:
+      group: gpt-review-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    timeout-minutes: 30
+    steps:
+      # Код PR не скачивается и не выполняется: скрипт всегда из основной ветки.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/gpt-review
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Review
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_REVIEW_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+          GPT_REVIEW_MODEL: ${{ vars.GPT_REVIEW_MODEL }}
+          GPT_REVIEW_TIER: ${{ vars.GPT_REVIEW_TIER }}
+          GPT_REVIEW_EFFORT: ${{ vars.GPT_REVIEW_EFFORT }}
+        # Первое слияние: пока скрипта нет в основной ветке, ревью пропускается, а не падает.
+        run: |
+          if [ -f .github/gpt-review/review.py ]; then
+            python .github/gpt-review/review.py
+          else
+            echo "В основной ветке ещё нет скрипта ревью: пропуск."
+          fi

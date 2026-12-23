@@ -1,0 +1,30 @@
+# Технические источники, которые можно отправлять в OpenAI автоматически.
+# Файл уходит, только если он подходит сюда И не подходит под content-paths.txt
+# (по новому и по старому имени). Всё остальное не отправляется: ревью «нужен консультант».
+# Один шаблон на строку (fnmatch; * захватывает и «/»).
+server/*.py
+server/requirements.txt
+app/lib/*.dart
+app/test/*.dart
+app/pubspec.yaml
+web/src/*.js
+web/src/*.jsx
+web/src/*.ts
+web/src/*.tsx
+web/src/*.css
+web/scripts/*.py
+web/scripts/*.js
+web/package.json
+render.yaml
+codemagic.yaml
+.github/workflows/*.yml
+.github/gpt-review/*.py
+# Этот репозиторий (optina, сайт прихода). Строки выше остались от oozree-app, на них опираются тесты скрипта.
+index.html
+en/*.html
+_includes/*.html
+scripts/*.py
+*.js
+style.css
+_config.yml
+.pages.yml

@@ -1,0 +1,29 @@
+# Файлы «содержания»: их смотрит живой консультант, в OpenAI они не уходят.
+# Проверяются и новое, и старое имя (переименование). Содержание сильнее tech-paths.txt.
+# Один шаблон на строку (fnmatch; * захватывает и «/»). Строки с # — комментарии.
+packages/*
+docs/*
+n8n/*
+server/prompts/*
+server/system_prompt*.md
+server/shadow/*
+server/tools/*.json
+server/exam_cases.json
+server/tests/fixtures/*
+web/legal/*
+web/public/legal/*
+*/prompts/*
+*system-prompt*
+*system_prompt*
+*consent*
+*privacy*
+.github/gpt-review/rules-ru.md
+.github/gpt-review/content-paths.txt
+.github/gpt-review/tech-paths.txt
+# Этот репозиторий: данные и тексты сайта (новости, расписание, рассылка, лавка, сбор). Их смотрит Лали.
+_data/*
+_news/*
+*sermon*
+*propoved*
+*molitv*
+*zapiski*

@@ -1,0 +1,34 @@
+{%- comment -%}
+Новости: убирает повтор заголовка в начале текста. Вход: n, title, body. Выход: body (полный текст) и lead (анонс в карточке).
+Заголовками считаются первые строки, написанные заглавными буквами, и строка с датой выпуска.
+Если среди них есть название новости, убираем всё до него включительно, а следующую тему оставляем;
+если названия нет (заголовок письма сказан другими словами), в анонсе убираем все заголовки, в полном тексте они остаются.
+{%- endcomment -%}
+{%- assign nl_year = n.date | date: "%Y" -%}
+{%- assign nl_title = title | upcase | replace: "Ё", "Е" -%}
+{%- assign nl_lines = body | replace: "</p>", "<br />" | replace: "<br>", "<br />" | split: "<br />" -%}
+{%- assign nl_heads = 0 -%}{%- assign nl_cut = 0 -%}
+{%- for l in nl_lines -%}
+  {%- assign s = l | strip_html | strip | replace: "&amp;", "+" -%}
+  {%- if s == "" -%}{%- assign nl_heads = forloop.index -%}{%- continue -%}{%- endif -%}
+  {%- assign up = s | upcase -%}{%- assign down = s | downcase -%}{%- assign key = up | replace: "Ё", "Е" -%}
+  {%- assign head = false -%}
+  {%- if s == up and s != down -%}{%- assign head = true -%}{%- endif -%}
+  {%- if key == nl_title -%}{%- assign head = true -%}{%- endif -%}
+  {%- if s contains nl_year and s.size < 26 -%}{%- assign head = true -%}{%- endif -%}
+  {%- unless head -%}{%- break -%}{%- endunless -%}
+  {%- assign nl_heads = forloop.index -%}
+  {%- if nl_title contains key or key contains nl_title -%}{%- assign nl_cut = forloop.index -%}{%- endif -%}
+{%- endfor -%}
+{%- if nl_heads >= nl_lines.size -%}{%- assign nl_heads = 0 -%}{%- assign nl_cut = 0 -%}{%- endif -%}
+{%- assign nl_skip = nl_heads -%}
+{%- if nl_cut > 0 -%}
+  {%- assign nl_skip = nl_cut -%}
+  {%- for l in nl_lines limit: nl_cut -%}
+    {%- assign s = l | strip_html | strip -%}
+    {%- if s != "" -%}{%- assign body = body | replace_first: s, "" -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign body = body | replace: "<strong></strong>", "" | replace: "<p><br />", "<p>" | replace: "<p><br />", "<p>" | replace: "<p></p>", "" -%}
+{%- endif -%}
+{%- capture lead -%}{%- for l in nl_lines offset: nl_skip -%}{{ l }} {% endfor -%}{%- endcapture -%}
+{%- assign lead = lead | strip_html | strip -%}

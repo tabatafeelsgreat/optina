@@ -650,14 +650,14 @@
       "date": "2027-04-07",
       "feasts": [
         {
-          "ru": "Благовещение Пресвятой Богородицы",
-          "en": "The Annunciation of Our Most Holy Lady the Theotokos and Ever-Virgin Mary",
-          "big": true
-        },
-        {
           "ru": "Преставление свт. Тихона, патриарха Московского и всея России",
           "en": "New Hiero-confessor Tikhon, patriarch of Moscow and all Russia",
           "big": false
+        },
+        {
+          "ru": "Благовещение Пресвятой Богородицы",
+          "en": "The Annunciation of Our Most Holy Lady the Theotokos and Ever-Virgin Mary",
+          "big": true
         }
       ],
       "services": []

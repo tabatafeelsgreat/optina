@@ -13,7 +13,7 @@ lang: en
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=Cormorant+Garamond:wght@500&family=Golos+Text:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../style.css?v=1222">
+<link rel="stylesheet" href="../style.css?v=1229b">
 </head>
 <body>
 {%- assign notice = site.data.notice[page.lang] | strip -%}
@@ -31,6 +31,7 @@ lang: en
       <a href="#building">New church</a>
       <a class="nav-donate" href="#donate">Donate</a>
       <a href="#parish">About</a>
+      <a href="#app">App</a>
 {% if site.data.shop.show %}      <a href="#shop">Shop</a>
 {% endif %}      <a href="#news">News</a>
       <a href="#contacts">Contact</a>
@@ -308,6 +309,24 @@ document.querySelectorAll('.item.group').forEach(function(card){
       <p class="muted">Commemorated on May 22 and on October 24, the Synaxis of the Elders of Optina.</p>
       <p class="person-links"><a href="https://en.orthodoxwiki.org/Joseph_(Litovkin)_of_Optina" target="_blank" rel="noopener">OrthodoxWiki</a></p>
     </aside>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap">
+    <div class="app">
+      <a class="app-logo" href="app/" aria-label="oozree VIA: learn more"><img src="../img/app/oozree-via.png" width="560" height="685" alt="oozree VIA" loading="lazy"></a>
+      <div class="app-body">
+        <p class="rubric">App · oozree VIA</p>
+        <h2>See the way</h2>
+        <p class="app-lead">An app made by a parishioner of our church: the Orthodox faith in plain words and for ordinary life.</p>
+        <p class="muted">Open the topic that hurts right now: prayer will not come, a grudge, doubt, the illness of someone you love. The app tells you what the Church teaches, how to understand it today and what small step you can take right away.</p>
+        <div class="app-get">
+          <a class="btn" href="app/">More about the app</a>
+        </div>
+        <p class="app-note muted">Coming soon to the App Store, Google Play and Telegram. In English and Russian.</p>
+      </div>
+    </div>
   </div>
 </section>
 

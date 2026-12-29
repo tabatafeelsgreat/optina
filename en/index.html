@@ -13,7 +13,7 @@ lang: en
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=Cormorant+Garamond:wght@500&family=Golos+Text:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../style.css?v=1222">
+<link rel="stylesheet" href="../style.css?v=1229">
 </head>
 <body>
 {%- assign notice = site.data.notice[page.lang] | strip -%}
@@ -33,6 +33,7 @@ lang: en
       <a href="#parish">About</a>
 {% if site.data.shop.show %}      <a href="#shop">Shop</a>
 {% endif %}      <a href="#news">News</a>
+      <a href="#app">App</a>
       <a href="#contacts">Contact</a>
       <a class="nav-lang" href="../" hreflang="ru" lang="ru">Русский</a>
     </nav>
@@ -336,6 +337,32 @@ document.querySelectorAll('.item.group').forEach(function(card){
       <div class="ndlg-body"></div>
       <div class="nbig" hidden><button class="nbig-back" type="button">← Back to the story</button><img alt=""><button class="nbig-prev" type="button" aria-label="Previous photo">‹</button><button class="nbig-next" type="button" aria-label="Next photo">›</button></div>
     </dialog>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap">
+    <div class="app">
+      <div class="app-logo"><img src="../img/app/oozree-via.png" width="560" height="685" alt="oozree VIA" loading="lazy"></div>
+      <div class="app-body">
+        <p class="rubric">Parish app · oozree VIA</p>
+        <h2>Faith in plain words</h2>
+        <p class="app-lead">oozree VIA helps you understand the Orthodox faith in plain words and live it in ordinary life: in the family, in hurt, in doubt, in illness.</p>
+        <ul class="app-feats">
+          <li><b>Topics</b><span class="muted">92 topics on faith and life. Each has “What the Church teaches” and “Understanding it today”, and many also “A change of mind” and “What to do”. Sources are listed under the texts.</span></li>
+          <li><b>Today</b><span class="muted">Small steps for the day, the church calendar and the upcoming services of our parish.</span></li>
+          <li><b>Ask</b><span class="muted">Ask a question in your own words, and the app finds the topics that fit. An AI answers: it can make mistakes and does not replace a priest, confession or a doctor.</span></li>
+          <li><b>Journal</b><span class="muted">The steps you have done and the topics you starred. It stays only on your phone.</span></li>
+        </ul>
+        <p class="muted">In English and Russian. Topics, Today and the Journal are free. You can listen to the texts.</p>
+        <div class="app-get">
+          <span class="btn ghost is-soon" aria-disabled="true">App Store<small>soon</small></span>
+          <span class="btn ghost is-soon" aria-disabled="true">Google Play<small>soon</small></span>
+          <span class="btn ghost is-soon" aria-disabled="true">Telegram bot<small>soon</small></span>
+        </div>
+        <p class="app-note muted">The app is getting ready for release. Links will appear here.</p>
+      </div>
+    </div>
   </div>
 </section>
 

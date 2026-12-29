@@ -13,7 +13,7 @@ lang: ru
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=Cormorant+Garamond:wght@500&family=Golos+Text:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=1229">
+<link rel="stylesheet" href="style.css?v=1229b">
 </head>
 <body>
 {%- assign notice = site.data.notice[page.lang] | strip -%}
@@ -31,9 +31,9 @@ lang: ru
       <a href="#building">Строительство</a>
       <a class="nav-donate" href="#donate">Пожертвовать</a>
       <a href="#parish">О приходе</a>
+      <a href="#app">Приложение</a>
 {% if site.data.shop.show %}      <a href="#shop">Лавка</a>
 {% endif %}      <a href="#news">Новости</a>
-      <a href="#app">Приложение</a>
       <a href="#contacts">Контакты</a>
       <a class="nav-lang" href="en/" hreflang="en" lang="en">English</a>
     </nav>
@@ -312,6 +312,24 @@ document.querySelectorAll('.item.group').forEach(function(card){
   </div>
 </section>
 
+<section id="app">
+  <div class="wrap">
+    <div class="app">
+      <a class="app-logo" href="app/" aria-label="oozree VIA: подробнее"><img src="img/app/oozree-via.png" width="560" height="685" alt="oozree VIA" loading="lazy"></a>
+      <div class="app-body">
+        <p class="rubric">Приложение · oozree VIA</p>
+        <h2>Узри путь</h2>
+        <p class="app-lead">Приложение, созданное в нашем приходе: православная вера простыми словами и для обычной жизни.</p>
+        <p class="muted">Откройте тему, которая сейчас болит: молитва не идёт, обида, сомнение, болезнь близкого. Приложение расскажет, чему учит Церковь, как это понять сегодня и какой небольшой шаг можно сделать уже сейчас.</p>
+        <div class="app-get">
+          <a class="btn" href="app/">Подробнее о приложении</a>
+        </div>
+        <p class="app-note muted">Скоро в App Store, Google Play и Телеграме. На русском и английском.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="news">
   <div class="wrap">
     <div class="head">
@@ -338,32 +356,6 @@ document.querySelectorAll('.item.group').forEach(function(card){
       <div class="ndlg-body"></div>
       <div class="nbig" hidden><button class="nbig-back" type="button">← К новости</button><img alt=""><button class="nbig-prev" type="button" aria-label="Предыдущее фото">‹</button><button class="nbig-next" type="button" aria-label="Следующее фото">›</button></div>
     </dialog>
-  </div>
-</section>
-
-<section id="app">
-  <div class="wrap">
-    <div class="app">
-      <div class="app-logo"><img src="img/app/oozree-via.png" width="560" height="685" alt="oozree VIA" loading="lazy"></div>
-      <div class="app-body">
-        <p class="rubric">Приложение прихода · oozree VIA</p>
-        <h2>Вера простыми словами</h2>
-        <p class="app-lead">oozree VIA помогает понять православную веру простыми словами и применить её в обычной жизни: в семье, в обиде, в сомнении, в болезни.</p>
-        <ul class="app-feats">
-          <li><b>Темы</b><span class="muted">92 темы о вере и жизни. В каждой: «Чему учит Церковь» и «Как это понять сегодня», во многих ещё «Перемена ума» и «Что сделать». Под текстами указаны источники.</span></li>
-          <li><b>Сегодня</b><span class="muted">Небольшие шаги на день, церковный календарь и ближайшие службы нашего прихода.</span></li>
-          <li><b>Беседа</b><span class="muted">Задайте вопрос своими словами, и приложение найдёт подходящие темы. Отвечает ИИ: он может ошибаться и не заменяет священника, исповедь и врача.</span></li>
-          <li><b>Дневник</b><span class="muted">Сделанные шаги и отмеченные темы. Хранится только на вашем телефоне.</span></li>
-        </ul>
-        <p class="muted">На русском и английском. Темы, «Сегодня» и дневник бесплатны. Тексты можно слушать.</p>
-        <div class="app-get">
-          <span class="btn ghost is-soon" aria-disabled="true">App Store<small>скоро</small></span>
-          <span class="btn ghost is-soon" aria-disabled="true">Google Play<small>скоро</small></span>
-          <span class="btn ghost is-soon" aria-disabled="true">Телеграм-бот<small>скоро</small></span>
-        </div>
-        <p class="app-note muted">Приложение готовится к выходу. Ссылки появятся здесь.</p>
-      </div>
-    </div>
   </div>
 </section>
 

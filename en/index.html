@@ -13,7 +13,7 @@ lang: en
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=Cormorant+Garamond:wght@500&family=Golos+Text:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../style.css?v=1229">
+<link rel="stylesheet" href="../style.css?v=1229b">
 </head>
 <body>
 {%- assign notice = site.data.notice[page.lang] | strip -%}
@@ -31,9 +31,9 @@ lang: en
       <a href="#building">New church</a>
       <a class="nav-donate" href="#donate">Donate</a>
       <a href="#parish">About</a>
+      <a href="#app">App</a>
 {% if site.data.shop.show %}      <a href="#shop">Shop</a>
 {% endif %}      <a href="#news">News</a>
-      <a href="#app">App</a>
       <a href="#contacts">Contact</a>
       <a class="nav-lang" href="../" hreflang="ru" lang="ru">Русский</a>
     </nav>
@@ -312,6 +312,24 @@ document.querySelectorAll('.item.group').forEach(function(card){
   </div>
 </section>
 
+<section id="app">
+  <div class="wrap">
+    <div class="app">
+      <a class="app-logo" href="app/" aria-label="oozree VIA: learn more"><img src="../img/app/oozree-via.png" width="560" height="685" alt="oozree VIA" loading="lazy"></a>
+      <div class="app-body">
+        <p class="rubric">App · oozree VIA</p>
+        <h2>See the way</h2>
+        <p class="app-lead">An app made in our parish: the Orthodox faith in plain words and for ordinary life.</p>
+        <p class="muted">Open the topic that hurts right now: prayer will not come, a grudge, doubt, the illness of someone you love. The app tells you what the Church teaches, how to understand it today and what small step you can take right away.</p>
+        <div class="app-get">
+          <a class="btn" href="app/">More about the app</a>
+        </div>
+        <p class="app-note muted">Coming soon to the App Store, Google Play and Telegram. In English and Russian.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="news">
   <div class="wrap">
     <div class="head">
@@ -337,32 +355,6 @@ document.querySelectorAll('.item.group').forEach(function(card){
       <div class="ndlg-body"></div>
       <div class="nbig" hidden><button class="nbig-back" type="button">← Back to the story</button><img alt=""><button class="nbig-prev" type="button" aria-label="Previous photo">‹</button><button class="nbig-next" type="button" aria-label="Next photo">›</button></div>
     </dialog>
-  </div>
-</section>
-
-<section id="app">
-  <div class="wrap">
-    <div class="app">
-      <div class="app-logo"><img src="../img/app/oozree-via.png" width="560" height="685" alt="oozree VIA" loading="lazy"></div>
-      <div class="app-body">
-        <p class="rubric">Parish app · oozree VIA</p>
-        <h2>Faith in plain words</h2>
-        <p class="app-lead">oozree VIA helps you understand the Orthodox faith in plain words and live it in ordinary life: in the family, in hurt, in doubt, in illness.</p>
-        <ul class="app-feats">
-          <li><b>Topics</b><span class="muted">92 topics on faith and life. Each has “What the Church teaches” and “Understanding it today”, and many also “A change of mind” and “What to do”. Sources are listed under the texts.</span></li>
-          <li><b>Today</b><span class="muted">Small steps for the day, the church calendar and the upcoming services of our parish.</span></li>
-          <li><b>Ask</b><span class="muted">Ask a question in your own words, and the app finds the topics that fit. An AI answers: it can make mistakes and does not replace a priest, confession or a doctor.</span></li>
-          <li><b>Journal</b><span class="muted">The steps you have done and the topics you starred. It stays only on your phone.</span></li>
-        </ul>
-        <p class="muted">In English and Russian. Topics, Today and the Journal are free. You can listen to the texts.</p>
-        <div class="app-get">
-          <span class="btn ghost is-soon" aria-disabled="true">App Store<small>soon</small></span>
-          <span class="btn ghost is-soon" aria-disabled="true">Google Play<small>soon</small></span>
-          <span class="btn ghost is-soon" aria-disabled="true">Telegram bot<small>soon</small></span>
-        </div>
-        <p class="app-note muted">The app is getting ready for release. Links will appear here.</p>
-      </div>
-    </div>
   </div>
 </section>
 
